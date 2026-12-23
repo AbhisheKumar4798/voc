@@ -1,31 +1,90 @@
 <!DOCTYPE html>
 <html lang="en">
-
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-  <meta name="theme-color" content="#000000" />
+  <meta name="theme-color" content="#071324" />
   <meta name="mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-title" content="LifeOS 7 Pro" />
-  <link rel="manifest" id="pwa-manifest"
-    href="data:application/manifest+json,%7B%22name%22%3A%22LifeOS%207%20Pro%22%2C%22short_name%22%3A%22LifeOS%22%2C%22start_url%22%3A%22.%22%2C%22display%22%3A%22standalone%22%2C%22background_color%22%3A%22%23000000%22%2C%22theme_color%22%3A%22%23000000%22%7D" />
+  <link rel="manifest" id="pwa-manifest" href="data:application/manifest+json,%7B%22name%22%3A%22LifeOS%207%20Pro%22%2C%22short_name%22%3A%22LifeOS%22%2C%22start_url%22%3A%22.%22%2C%22display%22%3A%22standalone%22%2C%22background_color%22%3A%22%23071324%22%2C%22theme_color%22%3A%22%23071324%22%7D" />
   <title>LifeOS 7 Pro</title>
   <style>
     :root {
+      /* Default: Ocean Blue */
+      --bg: #071324;
+      --sidebar-bg: #050e1c;
+      --input-bg: #040b16;
+      --card: #0d1d35;
+      --card-2: #14294a;
+      --border: #233f68;
+      --text: #f0f7ff;
+      --muted: #93b3d6;
+      --accent: #38bdf8;
+      --accent-2: #0284c7;
+      --accent-ink: #04101d;
+      --track: #1b3459;
+      --ring-bg: #1c365c;
+      --dock-bg: rgba(5, 14, 28, 0.96);
+      --green: #22c55e;
+      --red: #ef4444;
+      --grad: linear-gradient(135deg, #38bdf8, #0284c7);
+      --safe-top: env(safe-area-inset-top, 0px);
+      --safe-bottom: env(safe-area-inset-bottom, 0px);
+    }
+
+    body[data-theme="white"] {
+      --bg: #f4f7fb;
+      --sidebar-bg: #ffffff;
+      --input-bg: #eef3f9;
+      --card: #ffffff;
+      --card-2: #eaf0f7;
+      --border: #d4dfec;
+      --text: #0f172a;
+      --muted: #475569;
+      --accent: #0284c7;
+      --accent-2: #0369a1;
+      --accent-ink: #ffffff;
+      --track: #dbe5f1;
+      --ring-bg: #d9e3ef;
+      --dock-bg: rgba(255, 255, 255, 0.96);
+      --grad: linear-gradient(135deg, #0ea5e9, #0369a1);
+    }
+
+    body[data-theme="jbl"] {
+      --bg: #050505;
+      --sidebar-bg: #09090b;
+      --input-bg: #070709;
+      --card: #101114;
+      --card-2: #191b20;
+      --border: #2c2f38;
+      --text: #f9fafb;
+      --muted: #9ca3af;
+      --accent: #ff6a00;
+      --accent-2: #ff9900;
+      --accent-ink: #000000;
+      --track: #222631;
+      --ring-bg: #222631;
+      --dock-bg: rgba(9, 9, 11, 0.96);
+      --grad: linear-gradient(135deg, #ff6a00, #ff9900);
+    }
+
+    body[data-theme="gold"] {
       --bg: #000000;
+      --sidebar-bg: #07080a;
+      --input-bg: #050608;
       --card: #0c0d10;
       --card-2: #15171c;
       --border: #262932;
       --text: #f8fafc;
       --muted: #9ca3af;
-      --yellow: #facc15;
-      --orange: #fb923c;
-      --green: #22c55e;
-      --red: #ef4444;
+      --accent: #facc15;
+      --accent-2: #fb923c;
+      --accent-ink: #000000;
+      --track: #1f2430;
+      --ring-bg: #222631;
+      --dock-bg: rgba(5, 6, 8, 0.96);
       --grad: linear-gradient(135deg, #facc15, #fb923c);
-      --safe-top: env(safe-area-inset-top, 0px);
-      --safe-bottom: env(safe-area-inset-bottom, 0px);
     }
 
     * {
@@ -33,7 +92,7 @@
       margin: 0;
       padding: 0;
       font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
-      -webkit-tap-highlight-color: rgba(250, 204, 21, 0.16);
+      -webkit-tap-highlight-color: rgba(56, 189, 248, 0.18);
     }
 
     body {
@@ -42,11 +101,12 @@
       min-height: 100dvh;
       display: flex;
       padding-top: var(--safe-top);
+      transition: background-color 0.2s ease, color 0.2s ease;
     }
 
     .sidebar {
       width: 260px;
-      background: #07080a;
+      background: var(--sidebar-bg);
       border-right: 1px solid var(--border);
       padding: 22px 16px;
       display: flex;
@@ -73,7 +133,7 @@
       padding: 3px 8px;
       border-radius: 999px;
       background: var(--grad);
-      color: #000;
+      color: var(--accent-ink);
       font-weight: 900;
     }
 
@@ -90,15 +150,11 @@
       cursor: pointer;
     }
 
-    .nav-btn:hover {
-      background: var(--card-2);
-      color: var(--text);
-    }
-
+    .nav-btn:hover { background: var(--card-2); color: var(--text); }
     .nav-btn.active {
-      background: rgba(250, 204, 21, 0.12);
-      border-color: rgba(250, 204, 21, 0.45);
-      color: var(--yellow);
+      background: rgba(56, 189, 248, 0.14);
+      border-color: var(--accent);
+      color: var(--accent);
     }
 
     .sidebar-footer {
@@ -127,22 +183,10 @@
       margin-bottom: 20px;
     }
 
-    .topbar h1 {
-      font-size: 25px;
-      font-weight: 900;
-    }
+    .topbar h1 { font-size: 25px; font-weight: 900; }
+    .topbar p { color: var(--muted); font-size: 13px; margin-top: 3px; }
 
-    .topbar p {
-      color: var(--muted);
-      font-size: 13px;
-      margin-top: 3px;
-    }
-
-    .pill-row {
-      display: flex;
-      gap: 8px;
-      flex-wrap: wrap;
-    }
+    .pill-row { display: flex; gap: 8px; flex-wrap: wrap; }
 
     .pill {
       background: var(--card);
@@ -151,32 +195,17 @@
       border-radius: 999px;
       font-size: 12px;
       font-weight: 800;
-      color: var(--yellow);
+      color: var(--accent);
     }
 
-    .pill.orange {
-      color: var(--orange);
-    }
+    .pill.alt { color: var(--accent-2); }
 
-    .panel {
-      display: none;
-      animation: fadeIn 0.18s ease;
-    }
-
-    .panel.active {
-      display: block;
-    }
+    .panel { display: none; animation: fadeIn 0.18s ease; }
+    .panel.active { display: block; }
 
     @keyframes fadeIn {
-      from {
-        opacity: 0;
-        transform: translateY(4px);
-      }
-
-      to {
-        opacity: 1;
-        transform: translateY(0);
-      }
+      from { opacity: 0; transform: translateY(4px); }
+      to { opacity: 1; transform: translateY(0); }
     }
 
     .grid-4 {
@@ -201,59 +230,28 @@
       margin-bottom: 14px;
     }
 
-    .stat-card {
-      border-left: 4px solid var(--yellow);
-    }
+    .stat-card { border-left: 4px solid var(--accent); }
+    .stat-card.alt { border-left-color: var(--accent-2); }
 
-    .stat-card.orange {
-      border-left-color: var(--orange);
-    }
+    .stat-label { color: var(--muted); font-size: 11px; text-transform: uppercase; letter-spacing: 0.7px; }
+    .stat-value { font-size: 25px; font-weight: 900; margin-top: 6px; }
+    .stat-sub { color: var(--muted); font-size: 12px; margin-top: 4px; }
 
-    .stat-label {
-      color: var(--muted);
-      font-size: 11px;
-      text-transform: uppercase;
-      letter-spacing: 0.7px;
-    }
+    .row-form { display: flex; gap: 8px; flex-wrap: wrap; margin: 12px 0; }
 
-    .stat-value {
-      font-size: 25px;
-      font-weight: 900;
-      margin-top: 6px;
-    }
-
-    .stat-sub {
-      color: var(--muted);
-      font-size: 12px;
-      margin-top: 4px;
-    }
-
-    .row-form {
-      display: flex;
-      gap: 8px;
-      flex-wrap: wrap;
-      margin: 12px 0;
-    }
-
-    input[type="text"],
-    input[type="number"],
-    input[type="time"],
-    select {
+    input[type="text"], input[type="number"], input[type="time"], select {
       flex: 1;
       min-width: 135px;
       padding: 12px 14px;
       border-radius: 12px;
       border: 1px solid var(--border);
-      background: #050608;
+      background: var(--input-bg);
       color: var(--text);
       font-size: 15px;
       outline: none;
     }
 
-    input:focus,
-    select:focus {
-      border-color: var(--yellow);
-    }
+    input:focus, select:focus { border-color: var(--accent); }
 
     .btn {
       padding: 12px 16px;
@@ -261,32 +259,16 @@
       border-radius: 12px;
       border: 1px solid transparent;
       background: var(--grad);
-      color: #000;
+      color: var(--accent-ink);
       font-size: 14px;
       font-weight: 900;
       cursor: pointer;
     }
 
-    .btn-orange {
-      background: var(--orange);
-      color: #000;
-    }
-
-    .btn-green {
-      background: var(--green);
-      color: #000;
-    }
-
-    .btn-red {
-      background: var(--red);
-      color: #fff;
-    }
-
-    .btn-ghost {
-      background: var(--card-2);
-      color: var(--text);
-      border-color: var(--border);
-    }
+    .btn-alt { background: var(--accent-2); color: #ffffff; }
+    .btn-green { background: var(--green); color: #04130a; }
+    .btn-red { background: var(--red); color: #ffffff; }
+    .btn-ghost { background: var(--card-2); color: var(--text); border-color: var(--border); }
 
     .drop-zone {
       border: 1.5px dashed var(--border);
@@ -296,14 +278,9 @@
       color: var(--muted);
       font-size: 13px;
       margin-top: 10px;
-      background: #060709;
+      background: var(--input-bg);
     }
-
-    .drop-zone.drag {
-      border-color: var(--yellow);
-      color: var(--yellow);
-      background: rgba(250, 204, 21, 0.08);
-    }
+    .drop-zone.drag { border-color: var(--accent); color: var(--accent); background: rgba(56, 189, 248, 0.08); }
 
     .list-item {
       display: flex;
@@ -312,26 +289,19 @@
       gap: 10px;
       padding: 12px 14px;
       border-radius: 12px;
-      background: #060709;
+      background: var(--input-bg);
       border: 1px solid var(--border);
       margin-bottom: 8px;
       flex-wrap: wrap;
     }
 
-    .list-item.done span {
-      text-decoration: line-through;
-      color: var(--muted);
-    }
-
-    .list-item.playing {
-      border-color: var(--yellow);
-      background: rgba(250, 204, 21, 0.08);
-    }
+    .list-item.done span { text-decoration: line-through; color: var(--muted); }
+    .list-item.playing { border-color: var(--accent); background: rgba(56, 189, 248, 0.1); }
 
     .progress-wrap {
       height: 10px;
       width: 100%;
-      background: #1f2430;
+      background: var(--track);
       border-radius: 999px;
       overflow: hidden;
       margin-top: 10px;
@@ -344,13 +314,7 @@
       transition: width 0.25s ease;
     }
 
-    .chip-row {
-      display: flex;
-      gap: 8px;
-      flex-wrap: wrap;
-      margin-top: 10px;
-    }
-
+    .chip-row { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 10px; }
     .chip {
       padding: 8px 13px;
       border-radius: 999px;
@@ -361,12 +325,7 @@
       font-weight: 800;
       cursor: pointer;
     }
-
-    .chip.active {
-      border-color: var(--yellow);
-      color: var(--yellow);
-      background: rgba(250, 204, 21, 0.12);
-    }
+    .chip.active { border-color: var(--accent); color: var(--accent); background: rgba(56, 189, 248, 0.14); }
 
     .ring-wrap {
       position: relative;
@@ -376,19 +335,8 @@
       display: grid;
       place-items: center;
     }
-
-    .ring-wrap svg {
-      transform: rotate(-90deg);
-      width: 216px;
-      height: 216px;
-    }
-
-    .ring-bg {
-      fill: none;
-      stroke: #222631;
-      stroke-width: 12;
-    }
-
+    .ring-wrap svg { transform: rotate(-90deg); width: 216px; height: 216px; }
+    .ring-bg { fill: none; stroke: var(--ring-bg); stroke-width: 12; }
     .ring-fg {
       fill: none;
       stroke: url(#yoGrad);
@@ -396,51 +344,27 @@
       stroke-linecap: round;
       transition: stroke-dashoffset 0.3s linear;
     }
+    .ring-text { position: absolute; text-align: center; }
+    .ring-time { font-size: 40px; font-weight: 900; letter-spacing: 1px; color: var(--accent); }
+    .ring-label { font-size: 12px; color: var(--muted); margin-top: 2px; }
 
-    .ring-text {
-      position: absolute;
-      text-align: center;
-    }
-
-    .ring-time {
-      font-size: 40px;
-      font-weight: 900;
-      letter-spacing: 1px;
-      color: var(--yellow);
-    }
-
-    .ring-label {
-      font-size: 12px;
-      color: var(--muted);
-      margin-top: 2px;
-    }
-
-    .center-row {
-      display: flex;
-      justify-content: center;
-      gap: 8px;
-      flex-wrap: wrap;
-    }
+    .center-row { display: flex; justify-content: center; gap: 8px; flex-wrap: wrap; }
 
     .modal-backdrop {
       position: fixed;
       inset: 0;
-      background: rgba(0, 0, 0, 0.86);
+      background: rgba(2, 6, 14, 0.86);
       display: none;
       place-items: center;
       padding: 18px;
       z-index: 60;
     }
-
-    .modal-backdrop.open {
-      display: grid;
-    }
-
+    .modal-backdrop.open { display: grid; }
     .modal-card {
       width: 100%;
       max-width: 420px;
-      background: #0c0d10;
-      border: 1px solid var(--orange);
+      background: var(--card);
+      border: 1px solid var(--accent);
       border-radius: 20px;
       padding: 24px;
       text-align: center;
@@ -452,13 +376,12 @@
       bottom: 0;
       left: 0;
       right: 0;
-      background: rgba(5, 6, 8, 0.96);
+      background: var(--dock-bg);
       border-top: 1px solid var(--border);
       padding: 8px 4px calc(8px + var(--safe-bottom));
       justify-content: space-around;
       z-index: 45;
     }
-
     .mobile-dock button {
       background: transparent;
       border: 0;
@@ -470,33 +393,20 @@
       border-radius: 12px;
       cursor: pointer;
     }
-
     .mobile-dock button.active {
-      color: #000;
+      color: var(--accent-ink);
       background: var(--grad);
     }
 
-    audio {
-      width: 100%;
-      margin-top: 12px;
-    }
+    audio { width: 100%; margin-top: 12px; }
 
     @media (max-width: 820px) {
-      .sidebar {
-        display: none;
-      }
-
-      .mobile-dock {
-        display: flex;
-      }
-
-      .main {
-        padding: 16px 14px calc(102px + var(--safe-bottom));
-      }
+      .sidebar { display: none; }
+      .mobile-dock { display: flex; }
+      .main { padding: 16px 14px calc(102px + var(--safe-bottom)); }
     }
   </style>
 </head>
-
 <body>
 
   <aside class="sidebar">
@@ -521,7 +431,7 @@
       </div>
       <div class="pill-row">
         <div class="pill" id="streak-pill">Streak: 0d</div>
-        <div class="pill orange" id="water-pill">Hydration: 0 / 2500ml</div>
+        <div class="pill alt" id="water-pill">Hydration: 0 / 2500ml</div>
         <div class="pill" id="slip-pill">Late Checks: 0</div>
       </div>
     </div>
@@ -533,19 +443,17 @@
           <div class="stat-value" id="ov-streak">0d 0h</div>
           <div class="stat-sub" id="ov-habit">Target: Screen Discipline</div>
         </div>
-        <div class="card stat-card orange">
+        <div class="card stat-card alt">
           <div class="stat-label">Workout Sets</div>
           <div class="stat-value" id="ov-workout">0/0</div>
-          <div class="progress-wrap">
-            <div class="progress-fill" id="ov-workout-bar"></div>
-          </div>
+          <div class="progress-wrap"><div class="progress-fill" id="ov-workout-bar"></div></div>
         </div>
         <div class="card stat-card">
           <div class="stat-label">Focus Blocks</div>
           <div class="stat-value" id="ov-focus">0</div>
           <div class="stat-sub">Completed sessions</div>
         </div>
-        <div class="card stat-card orange">
+        <div class="card stat-card alt">
           <div class="stat-label">Sleep Duration</div>
           <div class="stat-value" id="ov-sleep">--</div>
           <div class="stat-sub">Log in Sleep & Backup</div>
@@ -555,12 +463,10 @@
       <div class="grid-2">
         <div class="card">
           <h3>Hydration Target (2500ml)</h3>
-          <div class="progress-wrap">
-            <div class="progress-fill" id="water-bar"></div>
-          </div>
+          <div class="progress-wrap"><div class="progress-fill" id="water-bar"></div></div>
           <div class="row-form">
             <button type="button" class="btn" id="water-250">+250ml</button>
-            <button type="button" class="btn btn-orange" id="water-500">+500ml</button>
+            <button type="button" class="btn btn-alt" id="water-500">+500ml</button>
             <button type="button" class="btn btn-ghost" id="water-reset">Reset</button>
           </div>
         </div>
@@ -568,7 +474,7 @@
         <div class="card">
           <h3>Quick Actions</h3>
           <div class="row-form">
-            <button type="button" class="btn btn-orange" id="quick-urge-btn">Urge Protocol (U)</button>
+            <button type="button" class="btn btn-alt" id="quick-urge-btn">Urge Protocol (U)</button>
             <button type="button" class="btn btn-green" data-jump="focus">Focus Timer</button>
             <button type="button" class="btn btn-ghost" data-jump="workout">Workout</button>
             <button type="button" class="btn btn-ghost" data-jump="sleep">Sleep & Backup</button>
@@ -583,7 +489,7 @@
           <div class="stat-label">Tracked Habit</div>
           <div class="stat-value" id="habit-display" style="font-size:19px;">Screen Discipline</div>
         </div>
-        <div class="card stat-card orange">
+        <div class="card stat-card alt">
           <div class="stat-label">Elapsed Clean Time</div>
           <div class="stat-value" id="clean-exact" style="font-size:19px;">0d 0h 0m 0s</div>
         </div>
@@ -591,7 +497,7 @@
           <div class="stat-label">Personal Best</div>
           <div class="stat-value" id="best-streak">0d</div>
         </div>
-        <div class="card stat-card orange">
+        <div class="card stat-card alt">
           <div class="stat-label">Urges Resolved</div>
           <div class="stat-value" id="urges-display">0</div>
         </div>
@@ -604,7 +510,7 @@
           <button type="button" class="btn" id="save-habit-btn">Save</button>
         </div>
         <div class="row-form">
-          <button type="button" class="btn btn-orange" id="open-urge-btn">3-Min Reset Protocol</button>
+          <button type="button" class="btn btn-alt" id="open-urge-btn">3-Min Reset Protocol</button>
           <button type="button" class="btn btn-ghost" id="log-slip-btn">+1 Late Check</button>
           <button type="button" class="btn btn-red" id="reset-streak-btn">Reset Streak</button>
         </div>
@@ -642,13 +548,12 @@
             <svg viewBox="0 0 180 180" style="width:170px; height:170px;">
               <defs>
                 <linearGradient id="yoGrad" x1="0%" y1="0%" x2="100%" y2="100%">
-                  <stop offset="0%" stop-color="#facc15" />
-                  <stop offset="100%" stop-color="#fb923c" />
+                  <stop offset="0%" id="grad-start" stop-color="#38bdf8" />
+                  <stop offset="100%" id="grad-end" stop-color="#0284c7" />
                 </linearGradient>
               </defs>
               <circle class="ring-bg" cx="90" cy="90" r="76" />
-              <circle class="ring-fg" id="rest-ring" cx="90" cy="90" r="76" stroke-dasharray="477.5"
-                stroke-dashoffset="0" />
+              <circle class="ring-fg" id="rest-ring" cx="90" cy="90" r="76" stroke-dasharray="477.5" stroke-dashoffset="0" />
             </svg>
             <div class="ring-text">
               <div class="ring-time" id="rest-time" style="font-size:28px;">01:00</div>
@@ -688,8 +593,7 @@
         <div class="ring-wrap">
           <svg viewBox="0 0 216 216">
             <circle class="ring-bg" cx="108" cy="108" r="92" />
-            <circle class="ring-fg" id="focus-ring" cx="108" cy="108" r="92" stroke-dasharray="578"
-              stroke-dashoffset="0" />
+            <circle class="ring-fg" id="focus-ring" cx="108" cy="108" r="92" stroke-dasharray="578" stroke-dashoffset="0" />
           </svg>
           <div class="ring-text">
             <div class="ring-time" id="focus-time">25:00</div>
@@ -716,22 +620,22 @@
           <button type="button" class="btn" id="pick-folder-btn">Select Folder</button>
           <button type="button" class="btn btn-ghost" id="pick-files-btn">Add Audio</button>
           <select id="sound-mode-select" aria-label="Audio Profile">
+            <option value="jbl" selected>Profile: JBL Signature</option>
             <option value="standard">Profile: Standard</option>
-            <option value="best" selected>Profile: Best Sound</option>
-            <option value="bass">Profile: Bass Boost</option>
+            <option value="best">Profile: Balanced Clarity</option>
+            <option value="bass">Profile: Deep Bass</option>
             <option value="gym">Profile: Gym Punch</option>
           </select>
           <button type="button" class="btn btn-red" id="clear-playlist-btn">Clear</button>
         </div>
 
-        <input type="file" id="folder-input" webkitdirectory directory multiple
-          style="position:fixed;left:-9999px;opacity:0;" />
+        <input type="file" id="folder-input" webkitdirectory directory multiple style="position:fixed;left:-9999px;opacity:0;" />
         <input type="file" id="audio-input" multiple style="position:fixed;left:-9999px;opacity:0;" />
 
         <div class="drop-zone" id="song-drop-zone">Drag and drop audio files or a folder here</div>
 
         <div id="folder-meta" style="font-size:12px; color:var(--muted); margin-top:8px;">Status: Ready (0 tracks)</div>
-        <div id="now-playing" style="font-weight:800; color:var(--yellow); margin-top:8px;">No track loaded</div>
+        <div id="now-playing" style="font-weight:800; color:var(--accent); margin-top:8px;">No track loaded</div>
         <audio id="audio-player" controls></audio>
 
         <div class="center-row" style="margin-top:12px;">
@@ -746,13 +650,23 @@
         <div class="row-form" style="margin-top:0;">
           <input type="text" id="song-search" placeholder="Filter queue by title or path..." />
         </div>
-        <div id="playlist-list">
-          <p style="color:var(--muted);">No tracks loaded.</p>
-        </div>
+        <div id="playlist-list"><p style="color:var(--muted);">No tracks loaded.</p></div>
       </div>
     </section>
 
     <section id="tab-sleep" class="panel">
+      <div class="card">
+        <h3>Appearance Theme</h3>
+        <div class="row-form">
+          <select id="theme-select" aria-label="Appearance Theme">
+            <option value="ocean" selected>Theme: Ocean Blue</option>
+            <option value="white">Theme: Crisp White</option>
+            <option value="jbl">Theme: JBL Orange</option>
+            <option value="gold">Theme: Obsidian Gold</option>
+          </select>
+        </div>
+      </div>
+
       <div class="card">
         <h3>Sleep Log</h3>
         <div class="row-form">
@@ -760,18 +674,16 @@
           <input type="time" id="sleep-wake" value="06:30" />
           <button type="button" class="btn" id="save-sleep-btn">Save Log</button>
         </div>
-        <p id="sleep-summary" style="color:var(--yellow); font-weight:700; margin-top:6px;">No sleep entry recorded.</p>
+        <p id="sleep-summary" style="color:var(--accent); font-weight:700; margin-top:6px;">No sleep entry recorded.</p>
       </div>
 
       <div class="card">
         <h3>Backup & Restore</h3>
-        <p style="color:var(--muted); font-size:13px; margin:6px 0 12px;">Export local state to JSON or restore from a
-          previous snapshot.</p>
+        <p style="color:var(--muted); font-size:13px; margin:6px 0 12px;">Export local state to JSON or restore from a previous snapshot.</p>
         <div class="row-form">
           <button type="button" class="btn" id="sleep-export-btn">Export JSON</button>
           <button type="button" class="btn btn-ghost" id="import-json-btn">Restore JSON</button>
-          <input type="file" id="import-input" accept="application/json,.json"
-            style="position:fixed;left:-9999px;opacity:0;" />
+          <input type="file" id="import-input" accept="application/json,.json" style="position:fixed;left:-9999px;opacity:0;" />
         </div>
         <p id="backup-msg" style="color:var(--green); font-size:13px; margin-top:6px;"></p>
       </div>
@@ -780,10 +692,10 @@
 
   <div class="modal-backdrop" id="urge-modal">
     <div class="modal-card">
-      <h2 style="color:var(--yellow);">Reset Protocol</h2>
+      <h2 style="color:var(--accent);">Reset Protocol</h2>
       <p style="color:var(--muted); font-size:13px; margin-top:6px;">4s Inhale • 4s Hold • 4s Exhale</p>
-      <div class="ring-time" id="urge-countdown" style="color:var(--orange); margin:16px 0;">03:00</div>
-      <div id="breath-phase" style="font-weight:800; color:var(--yellow);">Inhale (4s)</div>
+      <div class="ring-time" id="urge-countdown" style="color:var(--accent-2); margin:16px 0;">03:00</div>
+      <div id="breath-phase" style="font-weight:800; color:var(--accent);">Inhale (4s)</div>
       <div class="center-row" style="margin-top:18px;">
         <button type="button" class="btn btn-green" id="urge-win-btn">Completed (+1)</button>
         <button type="button" class="btn btn-ghost" id="urge-close-btn">Close</button>
@@ -803,7 +715,7 @@
   <script>
     (function setupPWA() {
       try {
-        const svgIcon = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 192 192"><rect width="192" height="192" rx="40" fill="#000"/><text x="96" y="118" font-size="72" font-weight="900" text-anchor="middle" fill="#facc15">7P</text></svg>`;
+        const svgIcon = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 192 192"><rect width="192" height="192" rx="40" fill="#071324"/><text x="96" y="118" font-size="72" font-weight="900" text-anchor="middle" fill="#38bdf8">7P</text></svg>`;
         const iconUrl = "data:image/svg+xml;base64," + btoa(svgIcon);
         const manifest = {
           name: "LifeOS 7 Pro",
@@ -811,8 +723,8 @@
           start_url: "./",
           scope: "./",
           display: "standalone",
-          background_color: "#000000",
-          theme_color: "#000000",
+          background_color: "#071324",
+          theme_color: "#071324",
           icons: [{ src: iconUrl, sizes: "192x192", type: "image/svg+xml", purpose: "any" }]
         };
         const link = document.getElementById("pwa-manifest");
@@ -823,12 +735,42 @@
         if ("serviceWorker" in navigator && (location.protocol === "https:" || location.hostname === "localhost" || location.hostname === "127.0.0.1")) {
           const swCode = `self.addEventListener('install', e => self.skipWaiting()); self.addEventListener('fetch', e => {});`;
           const swBlob = new Blob([swCode], { type: "application/javascript" });
-          navigator.serviceWorker.register(URL.createObjectURL(swBlob)).catch(() => { });
+          navigator.serviceWorker.register(URL.createObjectURL(swBlob)).catch(() => {});
         }
-      } catch (_) { }
+      } catch (_) {}
     })();
 
     document.addEventListener("DOMContentLoaded", () => {
+      // Theme Switcher (Ocean Blue default, White, JBL Orange, Obsidian Gold)
+      const themeSelect = document.getElementById("theme-select");
+      const themePalette = {
+        ocean: { start: "#38bdf8", end: "#0284c7", meta: "#071324" },
+        white: { start: "#0ea5e9", end: "#0369a1", meta: "#f4f7fb" },
+        jbl:   { start: "#ff6a00", end: "#ff9900", meta: "#050505" },
+        gold:  { start: "#facc15", end: "#fb923c", meta: "#000000" }
+      };
+
+      function applyTheme(themeKey) {
+        const key = themePalette[themeKey] ? themeKey : "ocean";
+        if (key === "ocean") document.body.removeAttribute("data-theme");
+        else document.body.setAttribute("data-theme", key);
+
+        const pal = themePalette[key];
+        const s = document.getElementById("grad-start");
+        const e = document.getElementById("grad-end");
+        if (s) s.setAttribute("stop-color", pal.start);
+        if (e) e.setAttribute("stop-color", pal.end);
+
+        const metaTheme = document.querySelector('meta[name="theme-color"]');
+        if (metaTheme) metaTheme.setAttribute("content", pal.meta);
+
+        localStorage.setItem("r7p_theme", key);
+        if (themeSelect) themeSelect.value = key;
+      }
+
+      applyTheme(localStorage.getItem("r7p_theme") || "ocean");
+      if (themeSelect) themeSelect.addEventListener("change", e => applyTheme(e.target.value));
+
       function beep(freq = 740, dur = 0.28) {
         try {
           const ctx = new (window.AudioContext || window.webkitAudioContext)();
@@ -841,7 +783,7 @@
           gain.connect(ctx.destination);
           osc.start();
           osc.stop(ctx.currentTime + dur);
-        } catch (_) { }
+        } catch (_) {}
       }
 
       const tabs = ["overview", "control", "workout", "focus", "songs", "sleep"];
@@ -1184,7 +1126,7 @@
             ambOsc.connect(g); g.connect(ambCtx.destination);
             ambOsc.start();
             btn.textContent = "Ambient: ON (M)";
-          } catch (_) { }
+          } catch (_) {}
         } else {
           ambOsc.stop(); ambCtx.close(); ambOsc = null; ambCtx = null;
           btn.textContent = "Ambient: OFF (M)";
@@ -1192,6 +1134,7 @@
       }
       document.getElementById("ambient-btn").addEventListener("click", toggleHum);
 
+      // Local Audio Deck + JBL Signature DSP + 60s Minimum Duration Filter
       const MIN_DURATION_SEC = 60;
       const player = document.getElementById("audio-player");
       const plEl = document.getElementById("playlist-list");
@@ -1206,12 +1149,16 @@
       let idx = -1;
       let shuffle = false;
 
-      let eqCtx = null, bassFilter = null, midFilter = null, trebleFilter = null, masterGain = null, eqConnected = false;
+      let eqCtx = null;
+      let subFilter = null, bassFilter = null, midFilter = null, presenceFilter = null, airFilter = null;
+      let compressorNode = null, masterGain = null, eqConnected = false;
+
       const soundPresets = {
-        standard: { bass: 0, mid: 0, treble: 0, gain: 1.0 },
-        best: { bass: 5, mid: 2, treble: 4, gain: 0.96 },
-        bass: { bass: 10, mid: 0, treble: 2, gain: 0.85 },
-        gym: { bass: 8, mid: 3, treble: 6, gain: 0.88 }
+        jbl:      { sub: 3.5, bass: 3.0, mid: -0.8, presence: 1.8, air: 2.6, gain: 0.72 },
+        standard: { sub: 0.0, bass: 0.0, mid:  0.0, presence: 0.0, air: 0.0, gain: 0.92 },
+        best:     { sub: 2.0, bass: 2.5, mid:  1.0, presence: 1.5, air: 2.0, gain: 0.78 },
+        bass:     { sub: 5.0, bass: 4.0, mid: -1.2, presence: 0.5, air: 0.8, gain: 0.60 },
+        gym:      { sub: 3.0, bass: 3.8, mid:  1.2, presence: 2.5, air: 3.0, gain: 0.64 }
       };
 
       function ensureAudioEQ() {
@@ -1220,44 +1167,75 @@
           const AudioCtx = window.AudioContext || window.webkitAudioContext;
           if (!AudioCtx) return;
           eqCtx = eqCtx || new AudioCtx();
-          if (eqCtx.state === "suspended") eqCtx.resume().catch(() => { });
+          if (eqCtx.state === "suspended") eqCtx.resume().catch(() => {});
 
           const src = eqCtx.createMediaElementSource(player);
+
+          subFilter = eqCtx.createBiquadFilter();
+          subFilter.type = "lowshelf";
+          subFilter.frequency.value = 62;
+
           bassFilter = eqCtx.createBiquadFilter();
-          bassFilter.type = "lowshelf";
-          bassFilter.frequency.value = 110;
+          bassFilter.type = "peaking";
+          bassFilter.frequency.value = 125;
+          bassFilter.Q.value = 1.1;
 
           midFilter = eqCtx.createBiquadFilter();
           midFilter.type = "peaking";
-          midFilter.frequency.value = 1100;
-          midFilter.Q.value = 1.1;
+          midFilter.frequency.value = 950;
+          midFilter.Q.value = 1.0;
 
-          trebleFilter = eqCtx.createBiquadFilter();
-          trebleFilter.type = "highshelf";
-          trebleFilter.frequency.value = 3600;
+          presenceFilter = eqCtx.createBiquadFilter();
+          presenceFilter.type = "peaking";
+          presenceFilter.frequency.value = 3200;
+          presenceFilter.Q.value = 1.2;
+
+          airFilter = eqCtx.createBiquadFilter();
+          airFilter.type = "highshelf";
+          airFilter.frequency.value = 9500;
+
+          compressorNode = eqCtx.createDynamicsCompressor();
+          compressorNode.threshold.value = -16;
+          compressorNode.knee.value = 20;
+          compressorNode.ratio.value = 8;
+          compressorNode.attack.value = 0.003;
+          compressorNode.release.value = 0.16;
 
           masterGain = eqCtx.createGain();
+          masterGain.gain.value = 0.72;
 
-          src.connect(bassFilter);
+          src.connect(subFilter);
+          subFilter.connect(bassFilter);
           bassFilter.connect(midFilter);
-          midFilter.connect(trebleFilter);
-          trebleFilter.connect(masterGain);
+          midFilter.connect(presenceFilter);
+          presenceFilter.connect(airFilter);
+          airFilter.connect(compressorNode);
+          compressorNode.connect(masterGain);
           masterGain.connect(eqCtx.destination);
 
           eqConnected = true;
           applySoundMode();
-        } catch (_) { }
+        } catch (_) {}
       }
 
       function applySoundMode() {
-        const mode = (soundModeSelect && soundModeSelect.value) || "best";
-        const p = soundPresets[mode] || soundPresets.best;
-        if (eqConnected && bassFilter && midFilter && trebleFilter && masterGain) {
-          bassFilter.gain.value = p.bass;
-          midFilter.gain.value = p.mid;
-          trebleFilter.gain.value = p.treble;
-          masterGain.gain.value = p.gain;
+        const mode = (soundModeSelect && soundModeSelect.value) || "jbl";
+        const p = soundPresets[mode] || soundPresets.jbl;
+        localStorage.setItem("r7p_sound_profile", mode);
+        if (eqConnected && subFilter && bassFilter && midFilter && presenceFilter && airFilter && masterGain && eqCtx) {
+          const now = eqCtx.currentTime;
+          subFilter.gain.setTargetAtTime(p.sub, now, 0.03);
+          bassFilter.gain.setTargetAtTime(p.bass, now, 0.03);
+          midFilter.gain.setTargetAtTime(p.mid, now, 0.03);
+          presenceFilter.gain.setTargetAtTime(p.presence, now, 0.03);
+          airFilter.gain.setTargetAtTime(p.air, now, 0.03);
+          masterGain.gain.setTargetAtTime(p.gain, now, 0.03);
         }
+      }
+
+      const savedProfile = localStorage.getItem("r7p_sound_profile");
+      if (soundModeSelect && savedProfile && soundPresets[savedProfile]) {
+        soundModeSelect.value = savedProfile;
       }
 
       if (soundModeSelect) {
@@ -1358,7 +1336,7 @@
         );
 
         if (replaceExisting) {
-          tracks.forEach(t => { try { URL.revokeObjectURL(t.url); } catch (_) { } });
+          tracks.forEach(t => { try { URL.revokeObjectURL(t.url); } catch (_) {} });
           tracks = [];
           idx = -1;
         }
@@ -1373,7 +1351,7 @@
           const dur = await probeDuration(url);
           if (dur > 0 && dur < MIN_DURATION_SEC) {
             shortSkipped++;
-            try { URL.revokeObjectURL(url); } catch (_) { }
+            try { URL.revokeObjectURL(url); } catch (_) {}
             continue;
           }
           tracks.push({
@@ -1406,7 +1384,7 @@
                     value: prefix + file.name,
                     configurable: true
                   });
-                } catch (_) { }
+                } catch (_) {}
                 files.push(file);
                 resolve();
               }, () => resolve());
@@ -1461,7 +1439,7 @@
       });
 
       document.getElementById("clear-playlist-btn").addEventListener("click", () => {
-        tracks.forEach(t => { try { URL.revokeObjectURL(t.url); } catch (_) { } });
+        tracks.forEach(t => { try { URL.revokeObjectURL(t.url); } catch (_) {} });
         tracks = [];
         idx = -1;
         player.removeAttribute("src");
@@ -1475,7 +1453,7 @@
 
       document.getElementById("play-toggle-btn").addEventListener("click", () => {
         if (!player.src) return;
-        player.paused ? player.play().catch(() => { }) : player.pause();
+        player.paused ? player.play().catch(() => {}) : player.pause();
       });
       document.getElementById("prev-btn").addEventListener("click", () => loadTrack(idx - 1));
       document.getElementById("next-btn").addEventListener("click", () =>
@@ -1514,7 +1492,9 @@
       });
 
       function exportBackup() {
-        const blob = new Blob([JSON.stringify({ habit, streakStart, bestDays, urges, lateChecks, focusDone, waterMl, sleepLog, prep, workouts, checkins }, null, 2)], { type: "application/json" });
+        const theme = localStorage.getItem("r7p_theme") || "ocean";
+        const soundProfile = localStorage.getItem("r7p_sound_profile") || "jbl";
+        const blob = new Blob([JSON.stringify({ habit, streakStart, bestDays, urges, lateChecks, focusDone, waterMl, sleepLog, prep, workouts, checkins, theme, soundProfile }, null, 2)], { type: "application/json" });
         const url = URL.createObjectURL(blob);
         const a = document.createElement("a");
         a.href = url;
@@ -1544,6 +1524,8 @@
             if (d.waterMl != null) localStorage.setItem("r7p_water", String(d.waterMl));
             if (d.sleepLog) localStorage.setItem("r7p_sleep", JSON.stringify(d.sleepLog));
             if (d.prep) localStorage.setItem("r7p_prep", JSON.stringify(d.prep));
+            if (d.theme) localStorage.setItem("r7p_theme", d.theme);
+            if (d.soundProfile) localStorage.setItem("r7p_sound_profile", d.soundProfile);
             if (Array.isArray(d.workouts)) localStorage.setItem("r7p_workouts", JSON.stringify(d.workouts));
             if (Array.isArray(d.checkins)) localStorage.setItem("r7p_checkins", JSON.stringify(d.checkins));
             document.getElementById("backup-msg").textContent = "Backup restored. Reloading...";
@@ -1564,5 +1546,4 @@
     });
   </script>
 </body>
-
 </html>
