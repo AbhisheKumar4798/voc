@@ -1,0 +1,1568 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#000000" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-title" content="LifeOS 7 Pro" />
+  <link rel="manifest" id="pwa-manifest"
+    href="data:application/manifest+json,%7B%22name%22%3A%22LifeOS%207%20Pro%22%2C%22short_name%22%3A%22LifeOS%22%2C%22start_url%22%3A%22.%22%2C%22display%22%3A%22standalone%22%2C%22background_color%22%3A%22%23000000%22%2C%22theme_color%22%3A%22%23000000%22%7D" />
+  <title>LifeOS 7 Pro</title>
+  <style>
+    :root {
+      --bg: #000000;
+      --card: #0c0d10;
+      --card-2: #15171c;
+      --border: #262932;
+      --text: #f8fafc;
+      --muted: #9ca3af;
+      --yellow: #facc15;
+      --orange: #fb923c;
+      --green: #22c55e;
+      --red: #ef4444;
+      --grad: linear-gradient(135deg, #facc15, #fb923c);
+      --safe-top: env(safe-area-inset-top, 0px);
+      --safe-bottom: env(safe-area-inset-bottom, 0px);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+      -webkit-tap-highlight-color: rgba(250, 204, 21, 0.16);
+    }
+
+    body {
+      background: var(--bg);
+      color: var(--text);
+      min-height: 100dvh;
+      display: flex;
+      padding-top: var(--safe-top);
+    }
+
+    .sidebar {
+      width: 260px;
+      background: #07080a;
+      border-right: 1px solid var(--border);
+      padding: 22px 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      position: sticky;
+      top: 0;
+      height: 100dvh;
+      flex-shrink: 0;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 4px 10px 18px;
+      font-size: 20px;
+      font-weight: 900;
+      letter-spacing: 0.4px;
+    }
+
+    .brand-tag {
+      font-size: 10px;
+      padding: 3px 8px;
+      border-radius: 999px;
+      background: var(--grad);
+      color: #000;
+      font-weight: 900;
+    }
+
+    .nav-btn {
+      width: 100%;
+      border: 1px solid transparent;
+      background: transparent;
+      color: var(--muted);
+      padding: 11px 14px;
+      border-radius: 12px;
+      font-size: 14px;
+      font-weight: 700;
+      text-align: left;
+      cursor: pointer;
+    }
+
+    .nav-btn:hover {
+      background: var(--card-2);
+      color: var(--text);
+    }
+
+    .nav-btn.active {
+      background: rgba(250, 204, 21, 0.12);
+      border-color: rgba(250, 204, 21, 0.45);
+      color: var(--yellow);
+    }
+
+    .sidebar-footer {
+      margin-top: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      padding-top: 14px;
+      border-top: 1px solid var(--border);
+    }
+
+    .main {
+      flex: 1;
+      padding: 24px 26px calc(108px + var(--safe-bottom));
+      max-width: 1120px;
+      width: 100%;
+      margin: 0 auto;
+    }
+
+    .topbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-bottom: 20px;
+    }
+
+    .topbar h1 {
+      font-size: 25px;
+      font-weight: 900;
+    }
+
+    .topbar p {
+      color: var(--muted);
+      font-size: 13px;
+      margin-top: 3px;
+    }
+
+    .pill-row {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .pill {
+      background: var(--card);
+      border: 1px solid var(--border);
+      padding: 7px 13px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 800;
+      color: var(--yellow);
+    }
+
+    .pill.orange {
+      color: var(--orange);
+    }
+
+    .panel {
+      display: none;
+      animation: fadeIn 0.18s ease;
+    }
+
+    .panel.active {
+      display: block;
+    }
+
+    @keyframes fadeIn {
+      from {
+        opacity: 0;
+        transform: translateY(4px);
+      }
+
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .grid-4 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 14px;
+      margin-bottom: 16px;
+    }
+
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 18px;
+      margin-bottom: 14px;
+    }
+
+    .stat-card {
+      border-left: 4px solid var(--yellow);
+    }
+
+    .stat-card.orange {
+      border-left-color: var(--orange);
+    }
+
+    .stat-label {
+      color: var(--muted);
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.7px;
+    }
+
+    .stat-value {
+      font-size: 25px;
+      font-weight: 900;
+      margin-top: 6px;
+    }
+
+    .stat-sub {
+      color: var(--muted);
+      font-size: 12px;
+      margin-top: 4px;
+    }
+
+    .row-form {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin: 12px 0;
+    }
+
+    input[type="text"],
+    input[type="number"],
+    input[type="time"],
+    select {
+      flex: 1;
+      min-width: 135px;
+      padding: 12px 14px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background: #050608;
+      color: var(--text);
+      font-size: 15px;
+      outline: none;
+    }
+
+    input:focus,
+    select:focus {
+      border-color: var(--yellow);
+    }
+
+    .btn {
+      padding: 12px 16px;
+      min-height: 44px;
+      border-radius: 12px;
+      border: 1px solid transparent;
+      background: var(--grad);
+      color: #000;
+      font-size: 14px;
+      font-weight: 900;
+      cursor: pointer;
+    }
+
+    .btn-orange {
+      background: var(--orange);
+      color: #000;
+    }
+
+    .btn-green {
+      background: var(--green);
+      color: #000;
+    }
+
+    .btn-red {
+      background: var(--red);
+      color: #fff;
+    }
+
+    .btn-ghost {
+      background: var(--card-2);
+      color: var(--text);
+      border-color: var(--border);
+    }
+
+    .drop-zone {
+      border: 1.5px dashed var(--border);
+      border-radius: 14px;
+      padding: 16px;
+      text-align: center;
+      color: var(--muted);
+      font-size: 13px;
+      margin-top: 10px;
+      background: #060709;
+    }
+
+    .drop-zone.drag {
+      border-color: var(--yellow);
+      color: var(--yellow);
+      background: rgba(250, 204, 21, 0.08);
+    }
+
+    .list-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      padding: 12px 14px;
+      border-radius: 12px;
+      background: #060709;
+      border: 1px solid var(--border);
+      margin-bottom: 8px;
+      flex-wrap: wrap;
+    }
+
+    .list-item.done span {
+      text-decoration: line-through;
+      color: var(--muted);
+    }
+
+    .list-item.playing {
+      border-color: var(--yellow);
+      background: rgba(250, 204, 21, 0.08);
+    }
+
+    .progress-wrap {
+      height: 10px;
+      width: 100%;
+      background: #1f2430;
+      border-radius: 999px;
+      overflow: hidden;
+      margin-top: 10px;
+    }
+
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background: var(--grad);
+      transition: width 0.25s ease;
+    }
+
+    .chip-row {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-top: 10px;
+    }
+
+    .chip {
+      padding: 8px 13px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--card-2);
+      color: var(--text);
+      font-size: 12px;
+      font-weight: 800;
+      cursor: pointer;
+    }
+
+    .chip.active {
+      border-color: var(--yellow);
+      color: var(--yellow);
+      background: rgba(250, 204, 21, 0.12);
+    }
+
+    .ring-wrap {
+      position: relative;
+      width: 216px;
+      height: 216px;
+      margin: 16px auto;
+      display: grid;
+      place-items: center;
+    }
+
+    .ring-wrap svg {
+      transform: rotate(-90deg);
+      width: 216px;
+      height: 216px;
+    }
+
+    .ring-bg {
+      fill: none;
+      stroke: #222631;
+      stroke-width: 12;
+    }
+
+    .ring-fg {
+      fill: none;
+      stroke: url(#yoGrad);
+      stroke-width: 12;
+      stroke-linecap: round;
+      transition: stroke-dashoffset 0.3s linear;
+    }
+
+    .ring-text {
+      position: absolute;
+      text-align: center;
+    }
+
+    .ring-time {
+      font-size: 40px;
+      font-weight: 900;
+      letter-spacing: 1px;
+      color: var(--yellow);
+    }
+
+    .ring-label {
+      font-size: 12px;
+      color: var(--muted);
+      margin-top: 2px;
+    }
+
+    .center-row {
+      display: flex;
+      justify-content: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.86);
+      display: none;
+      place-items: center;
+      padding: 18px;
+      z-index: 60;
+    }
+
+    .modal-backdrop.open {
+      display: grid;
+    }
+
+    .modal-card {
+      width: 100%;
+      max-width: 420px;
+      background: #0c0d10;
+      border: 1px solid var(--orange);
+      border-radius: 20px;
+      padding: 24px;
+      text-align: center;
+    }
+
+    .mobile-dock {
+      display: none;
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      background: rgba(5, 6, 8, 0.96);
+      border-top: 1px solid var(--border);
+      padding: 8px 4px calc(8px + var(--safe-bottom));
+      justify-content: space-around;
+      z-index: 45;
+    }
+
+    .mobile-dock button {
+      background: transparent;
+      border: 0;
+      color: var(--muted);
+      font-size: 10px;
+      font-weight: 800;
+      padding: 8px 6px;
+      min-height: 44px;
+      border-radius: 12px;
+      cursor: pointer;
+    }
+
+    .mobile-dock button.active {
+      color: #000;
+      background: var(--grad);
+    }
+
+    audio {
+      width: 100%;
+      margin-top: 12px;
+    }
+
+    @media (max-width: 820px) {
+      .sidebar {
+        display: none;
+      }
+
+      .mobile-dock {
+        display: flex;
+      }
+
+      .main {
+        padding: 16px 14px calc(102px + var(--safe-bottom));
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <aside class="sidebar">
+    <div class="brand">LifeOS <span class="brand-tag">PRO</span></div>
+    <button type="button" class="nav-btn active" data-tab="overview">1. Overview</button>
+    <button type="button" class="nav-btn" data-tab="control">2. Habit Control</button>
+    <button type="button" class="nav-btn" data-tab="workout">3. Workout</button>
+    <button type="button" class="nav-btn" data-tab="focus">4. Focus</button>
+    <button type="button" class="nav-btn" data-tab="songs">5. Audio Deck</button>
+    <button type="button" class="nav-btn" data-tab="sleep">6. Sleep & Backup</button>
+    <div class="sidebar-footer">
+      <button type="button" class="btn btn-ghost" id="export-btn">Export Backup</button>
+      <button type="button" class="btn btn-red" id="reset-btn">Reset Data</button>
+    </div>
+  </aside>
+
+  <main class="main">
+    <div class="topbar">
+      <div>
+        <h1 id="page-title">Overview</h1>
+        <p id="quote-line">Standalone Edition • Shortcuts: 1-6 Tabs, U Rescue, M Ambient</p>
+      </div>
+      <div class="pill-row">
+        <div class="pill" id="streak-pill">Streak: 0d</div>
+        <div class="pill orange" id="water-pill">Hydration: 0 / 2500ml</div>
+        <div class="pill" id="slip-pill">Late Checks: 0</div>
+      </div>
+    </div>
+
+    <section id="tab-overview" class="panel active">
+      <div class="grid-4">
+        <div class="card stat-card">
+          <div class="stat-label">Clean Streak</div>
+          <div class="stat-value" id="ov-streak">0d 0h</div>
+          <div class="stat-sub" id="ov-habit">Target: Screen Discipline</div>
+        </div>
+        <div class="card stat-card orange">
+          <div class="stat-label">Workout Sets</div>
+          <div class="stat-value" id="ov-workout">0/0</div>
+          <div class="progress-wrap">
+            <div class="progress-fill" id="ov-workout-bar"></div>
+          </div>
+        </div>
+        <div class="card stat-card">
+          <div class="stat-label">Focus Blocks</div>
+          <div class="stat-value" id="ov-focus">0</div>
+          <div class="stat-sub">Completed sessions</div>
+        </div>
+        <div class="card stat-card orange">
+          <div class="stat-label">Sleep Duration</div>
+          <div class="stat-value" id="ov-sleep">--</div>
+          <div class="stat-sub">Log in Sleep & Backup</div>
+        </div>
+      </div>
+
+      <div class="grid-2">
+        <div class="card">
+          <h3>Hydration Target (2500ml)</h3>
+          <div class="progress-wrap">
+            <div class="progress-fill" id="water-bar"></div>
+          </div>
+          <div class="row-form">
+            <button type="button" class="btn" id="water-250">+250ml</button>
+            <button type="button" class="btn btn-orange" id="water-500">+500ml</button>
+            <button type="button" class="btn btn-ghost" id="water-reset">Reset</button>
+          </div>
+        </div>
+
+        <div class="card">
+          <h3>Quick Actions</h3>
+          <div class="row-form">
+            <button type="button" class="btn btn-orange" id="quick-urge-btn">Urge Protocol (U)</button>
+            <button type="button" class="btn btn-green" data-jump="focus">Focus Timer</button>
+            <button type="button" class="btn btn-ghost" data-jump="workout">Workout</button>
+            <button type="button" class="btn btn-ghost" data-jump="sleep">Sleep & Backup</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="tab-control" class="panel">
+      <div class="grid-4">
+        <div class="card stat-card">
+          <div class="stat-label">Tracked Habit</div>
+          <div class="stat-value" id="habit-display" style="font-size:19px;">Screen Discipline</div>
+        </div>
+        <div class="card stat-card orange">
+          <div class="stat-label">Elapsed Clean Time</div>
+          <div class="stat-value" id="clean-exact" style="font-size:19px;">0d 0h 0m 0s</div>
+        </div>
+        <div class="card stat-card">
+          <div class="stat-label">Personal Best</div>
+          <div class="stat-value" id="best-streak">0d</div>
+        </div>
+        <div class="card stat-card orange">
+          <div class="stat-label">Urges Resolved</div>
+          <div class="stat-value" id="urges-display">0</div>
+        </div>
+      </div>
+
+      <div class="card">
+        <h3>Habit Configuration</h3>
+        <div class="row-form">
+          <input type="text" id="habit-input" placeholder="Enter habit target (e.g. Short-form video)" />
+          <button type="button" class="btn" id="save-habit-btn">Save</button>
+        </div>
+        <div class="row-form">
+          <button type="button" class="btn btn-orange" id="open-urge-btn">3-Min Reset Protocol</button>
+          <button type="button" class="btn btn-ghost" id="log-slip-btn">+1 Late Check</button>
+          <button type="button" class="btn btn-red" id="reset-streak-btn">Reset Streak</button>
+        </div>
+      </div>
+
+      <div class="card">
+        <h3>Daily Check-In Notes</h3>
+        <div class="row-form">
+          <input type="text" id="checkin-input" placeholder="Record a daily review note..." />
+          <button type="button" class="btn" id="checkin-btn">Add Note</button>
+        </div>
+        <div id="checkin-list"></div>
+      </div>
+    </section>
+
+    <section id="tab-workout" class="panel">
+      <div class="grid-2">
+        <div class="card">
+          <h3>Training Splits</h3>
+          <div class="chip-row" id="split-chips">
+            <button type="button" class="chip" data-split="push">Push</button>
+            <button type="button" class="chip" data-split="pull">Pull</button>
+            <button type="button" class="chip" data-split="legs">Legs</button>
+          </div>
+
+          <h3 style="margin-top:18px;">Session Readiness</h3>
+          <div class="chip-row" id="prep-chips">
+            <button type="button" class="chip" data-prep="warmup">5m Warm-Up</button>
+            <button type="button" class="chip" data-prep="hydrate">Hydrated</button>
+            <button type="button" class="chip" data-prep="stretch">Mobility</button>
+          </div>
+
+          <h3 style="margin-top:18px;">Recovery Timer</h3>
+          <div class="ring-wrap" style="width:170px; height:170px;">
+            <svg viewBox="0 0 180 180" style="width:170px; height:170px;">
+              <defs>
+                <linearGradient id="yoGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                  <stop offset="0%" stop-color="#facc15" />
+                  <stop offset="100%" stop-color="#fb923c" />
+                </linearGradient>
+              </defs>
+              <circle class="ring-bg" cx="90" cy="90" r="76" />
+              <circle class="ring-fg" id="rest-ring" cx="90" cy="90" r="76" stroke-dasharray="477.5"
+                stroke-dashoffset="0" />
+            </svg>
+            <div class="ring-text">
+              <div class="ring-time" id="rest-time" style="font-size:28px;">01:00</div>
+              <div class="ring-label">Rest</div>
+            </div>
+          </div>
+          <div class="center-row">
+            <button type="button" class="btn btn-ghost" data-rest="30">30s</button>
+            <button type="button" class="btn btn-ghost" data-rest="60">60s</button>
+            <button type="button" class="btn btn-ghost" data-rest="90">90s</button>
+            <button type="button" class="btn btn-red" id="rest-stop-btn">Stop</button>
+          </div>
+        </div>
+
+        <div class="card">
+          <h3>Exercise Queue</h3>
+          <div class="row-form">
+            <input type="text" id="workout-input" placeholder="Add exercise (e.g. Incline Press 4x10)" />
+            <button type="button" class="btn" id="add-workout-btn">Add</button>
+            <button type="button" class="btn btn-ghost" id="reset-workout-btn">Clear Checks</button>
+          </div>
+          <div id="workout-list"></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="tab-focus" class="panel">
+      <div class="card" style="text-align:center;">
+        <h3>Deep Work Timer</h3>
+        <div class="center-row" style="margin-top:10px;">
+          <button type="button" class="btn btn-ghost" data-focus="25">25m</button>
+          <button type="button" class="btn btn-ghost" data-focus="45">45m</button>
+          <button type="button" class="btn btn-ghost" data-focus="60">60m</button>
+          <button type="button" class="btn btn-ghost" id="ambient-btn">Ambient: OFF (M)</button>
+        </div>
+
+        <div class="ring-wrap">
+          <svg viewBox="0 0 216 216">
+            <circle class="ring-bg" cx="108" cy="108" r="92" />
+            <circle class="ring-fg" id="focus-ring" cx="108" cy="108" r="92" stroke-dasharray="578"
+              stroke-dashoffset="0" />
+          </svg>
+          <div class="ring-text">
+            <div class="ring-time" id="focus-time">25:00</div>
+            <div class="ring-label" id="focus-label">25 Min Session</div>
+          </div>
+        </div>
+
+        <div class="center-row">
+          <button type="button" class="btn btn-green" id="focus-start-btn">Start</button>
+          <button type="button" class="btn btn-ghost" id="focus-pause-btn">Pause</button>
+          <button type="button" class="btn btn-red" id="focus-reset-btn">Reset</button>
+        </div>
+      </div>
+    </section>
+
+    <section id="tab-songs" class="panel">
+      <div class="card">
+        <h3>Local Audio Deck</h3>
+        <p style="color:var(--muted); font-size:13px; margin:6px 0 12px;">
+          Select a folder or audio files. Tracks shorter than 60 seconds are excluded automatically.
+        </p>
+
+        <div class="row-form">
+          <button type="button" class="btn" id="pick-folder-btn">Select Folder</button>
+          <button type="button" class="btn btn-ghost" id="pick-files-btn">Add Audio</button>
+          <select id="sound-mode-select" aria-label="Audio Profile">
+            <option value="standard">Profile: Standard</option>
+            <option value="best" selected>Profile: Best Sound</option>
+            <option value="bass">Profile: Bass Boost</option>
+            <option value="gym">Profile: Gym Punch</option>
+          </select>
+          <button type="button" class="btn btn-red" id="clear-playlist-btn">Clear</button>
+        </div>
+
+        <input type="file" id="folder-input" webkitdirectory directory multiple
+          style="position:fixed;left:-9999px;opacity:0;" />
+        <input type="file" id="audio-input" multiple style="position:fixed;left:-9999px;opacity:0;" />
+
+        <div class="drop-zone" id="song-drop-zone">Drag and drop audio files or a folder here</div>
+
+        <div id="folder-meta" style="font-size:12px; color:var(--muted); margin-top:8px;">Status: Ready (0 tracks)</div>
+        <div id="now-playing" style="font-weight:800; color:var(--yellow); margin-top:8px;">No track loaded</div>
+        <audio id="audio-player" controls></audio>
+
+        <div class="center-row" style="margin-top:12px;">
+          <button type="button" class="btn btn-ghost" id="prev-btn">Previous</button>
+          <button type="button" class="btn" id="play-toggle-btn">Play / Pause</button>
+          <button type="button" class="btn btn-ghost" id="next-btn">Next</button>
+          <button type="button" class="btn btn-ghost" id="shuffle-btn">Shuffle: OFF</button>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="row-form" style="margin-top:0;">
+          <input type="text" id="song-search" placeholder="Filter queue by title or path..." />
+        </div>
+        <div id="playlist-list">
+          <p style="color:var(--muted);">No tracks loaded.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="tab-sleep" class="panel">
+      <div class="card">
+        <h3>Sleep Log</h3>
+        <div class="row-form">
+          <input type="time" id="sleep-bed" value="23:00" />
+          <input type="time" id="sleep-wake" value="06:30" />
+          <button type="button" class="btn" id="save-sleep-btn">Save Log</button>
+        </div>
+        <p id="sleep-summary" style="color:var(--yellow); font-weight:700; margin-top:6px;">No sleep entry recorded.</p>
+      </div>
+
+      <div class="card">
+        <h3>Backup & Restore</h3>
+        <p style="color:var(--muted); font-size:13px; margin:6px 0 12px;">Export local state to JSON or restore from a
+          previous snapshot.</p>
+        <div class="row-form">
+          <button type="button" class="btn" id="sleep-export-btn">Export JSON</button>
+          <button type="button" class="btn btn-ghost" id="import-json-btn">Restore JSON</button>
+          <input type="file" id="import-input" accept="application/json,.json"
+            style="position:fixed;left:-9999px;opacity:0;" />
+        </div>
+        <p id="backup-msg" style="color:var(--green); font-size:13px; margin-top:6px;"></p>
+      </div>
+    </section>
+  </main>
+
+  <div class="modal-backdrop" id="urge-modal">
+    <div class="modal-card">
+      <h2 style="color:var(--yellow);">Reset Protocol</h2>
+      <p style="color:var(--muted); font-size:13px; margin-top:6px;">4s Inhale • 4s Hold • 4s Exhale</p>
+      <div class="ring-time" id="urge-countdown" style="color:var(--orange); margin:16px 0;">03:00</div>
+      <div id="breath-phase" style="font-weight:800; color:var(--yellow);">Inhale (4s)</div>
+      <div class="center-row" style="margin-top:18px;">
+        <button type="button" class="btn btn-green" id="urge-win-btn">Completed (+1)</button>
+        <button type="button" class="btn btn-ghost" id="urge-close-btn">Close</button>
+      </div>
+    </div>
+  </div>
+
+  <nav class="mobile-dock">
+    <button type="button" class="active" data-tab="overview">Home</button>
+    <button type="button" data-tab="control">Control</button>
+    <button type="button" data-tab="workout">Gym</button>
+    <button type="button" data-tab="focus">Focus</button>
+    <button type="button" data-tab="songs">Audio</button>
+    <button type="button" data-tab="sleep">Sleep</button>
+  </nav>
+
+  <script>
+    (function setupPWA() {
+      try {
+        const svgIcon = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 192 192"><rect width="192" height="192" rx="40" fill="#000"/><text x="96" y="118" font-size="72" font-weight="900" text-anchor="middle" fill="#facc15">7P</text></svg>`;
+        const iconUrl = "data:image/svg+xml;base64," + btoa(svgIcon);
+        const manifest = {
+          name: "LifeOS 7 Pro",
+          short_name: "LifeOS",
+          start_url: "./",
+          scope: "./",
+          display: "standalone",
+          background_color: "#000000",
+          theme_color: "#000000",
+          icons: [{ src: iconUrl, sizes: "192x192", type: "image/svg+xml", purpose: "any" }]
+        };
+        const link = document.getElementById("pwa-manifest");
+        if (link) {
+          const blob = new Blob([JSON.stringify(manifest)], { type: "application/manifest+json" });
+          link.href = URL.createObjectURL(blob);
+        }
+        if ("serviceWorker" in navigator && (location.protocol === "https:" || location.hostname === "localhost" || location.hostname === "127.0.0.1")) {
+          const swCode = `self.addEventListener('install', e => self.skipWaiting()); self.addEventListener('fetch', e => {});`;
+          const swBlob = new Blob([swCode], { type: "application/javascript" });
+          navigator.serviceWorker.register(URL.createObjectURL(swBlob)).catch(() => { });
+        }
+      } catch (_) { }
+    })();
+
+    document.addEventListener("DOMContentLoaded", () => {
+      function beep(freq = 740, dur = 0.28) {
+        try {
+          const ctx = new (window.AudioContext || window.webkitAudioContext)();
+          const osc = ctx.createOscillator();
+          const gain = ctx.createGain();
+          osc.type = "triangle";
+          osc.frequency.value = freq;
+          gain.gain.value = 0.14;
+          osc.connect(gain);
+          gain.connect(ctx.destination);
+          osc.start();
+          osc.stop(ctx.currentTime + dur);
+        } catch (_) { }
+      }
+
+      const tabs = ["overview", "control", "workout", "focus", "songs", "sleep"];
+      const titles = {
+        overview: "Overview",
+        control: "Habit Control",
+        workout: "Workout",
+        focus: "Focus",
+        songs: "Audio Deck",
+        sleep: "Sleep & Backup"
+      };
+
+      function switchTab(tab) {
+        if (!titles[tab]) return;
+        document.querySelectorAll(".panel").forEach(p => p.classList.toggle("active", p.id === "tab-" + tab));
+        document.querySelectorAll(".sidebar .nav-btn").forEach(b => b.classList.toggle("active", b.dataset.tab === tab));
+        document.querySelectorAll(".mobile-dock button").forEach(b => b.classList.toggle("active", b.dataset.tab === tab));
+        document.getElementById("page-title").textContent = titles[tab];
+      }
+
+      document.querySelectorAll("[data-tab]").forEach(btn => btn.addEventListener("click", () => switchTab(btn.dataset.tab)));
+      document.querySelectorAll("[data-jump]").forEach(btn => btn.addEventListener("click", () => switchTab(btn.dataset.jump)));
+
+      let habit = localStorage.getItem("r7p_habit") || "Screen Discipline";
+      let streakStart = Number(localStorage.getItem("r7p_start")) || Date.now();
+      let bestDays = Number(localStorage.getItem("r7p_best")) || 0;
+      let urges = Number(localStorage.getItem("r7p_urges")) || 0;
+      let lateChecks = Number(localStorage.getItem("r7p_slips")) || 0;
+      let focusDone = Number(localStorage.getItem("r7p_focus")) || 0;
+      let waterMl = Number(localStorage.getItem("r7p_water")) || 0;
+      let sleepLog = JSON.parse(localStorage.getItem("r7p_sleep")) || null;
+      let prep = JSON.parse(localStorage.getItem("r7p_prep")) || {};
+      let checkins = JSON.parse(localStorage.getItem("r7p_checkins")) || [];
+      let workouts = JSON.parse(localStorage.getItem("r7p_workouts")) || [
+        { text: "Push-Ups — 4x15", done: false },
+        { text: "Squats — 4x20", done: false },
+        { text: "Plank — 60s", done: false },
+        { text: "Brisk Walk — 20m", done: false }
+      ];
+      localStorage.setItem("r7p_start", String(streakStart));
+
+      const splits = {
+        push: [
+          { text: "Push-Ups — 4x15", done: false },
+          { text: "Pike Push-Ups — 3x10", done: false },
+          { text: "Close-Grip Push-Ups — 3x12", done: false },
+          { text: "Bench Dips — 3x12", done: false }
+        ],
+        pull: [
+          { text: "Pull-Ups / Rows — 4x10", done: false },
+          { text: "Superman Hold — 3x30s", done: false },
+          { text: "Reverse Angels — 3x15", done: false },
+          { text: "Dead Hang — 3x30s", done: false }
+        ],
+        legs: [
+          { text: "Squats — 4x20", done: false },
+          { text: "Walking Lunges — 3x12 each", done: false },
+          { text: "Calf Raises — 4x25", done: false },
+          { text: "Wall Sit — 3x45s", done: false }
+        ]
+      };
+
+      function renderSleepUI() {
+        if (!sleepLog) return;
+        document.getElementById("sleep-bed").value = sleepLog.bed;
+        document.getElementById("sleep-wake").value = sleepLog.wake;
+        document.getElementById("sleep-summary").textContent =
+          `Last recorded: ${sleepLog.bed} to ${sleepLog.wake} (${sleepLog.hours} hrs)`;
+        document.getElementById("ov-sleep").textContent = `${sleepLog.hours}h`;
+      }
+      renderSleepUI();
+
+      document.getElementById("save-sleep-btn").addEventListener("click", () => {
+        const bed = document.getElementById("sleep-bed").value;
+        const wake = document.getElementById("sleep-wake").value;
+        if (!bed || !wake) return;
+        const [bh, bm] = bed.split(":").map(Number);
+        const [wh, wm] = wake.split(":").map(Number);
+        let diff = (wh * 60 + wm) - (bh * 60 + bm);
+        if (diff <= 0) diff += 1440;
+        const hours = (diff / 60).toFixed(1);
+        sleepLog = { bed, wake, hours };
+        localStorage.setItem("r7p_sleep", JSON.stringify(sleepLog));
+        renderSleepUI();
+      });
+
+      function updateWaterUI() {
+        const goal = 2500;
+        const pct = Math.min(100, Math.round((waterMl / goal) * 100));
+        document.getElementById("water-bar").style.width = pct + "%";
+        document.getElementById("water-pill").textContent = `Hydration: ${waterMl} / ${goal}ml`;
+        localStorage.setItem("r7p_water", String(waterMl));
+      }
+      updateWaterUI();
+
+      document.getElementById("water-250").addEventListener("click", () => { waterMl += 250; updateWaterUI(); });
+      document.getElementById("water-500").addEventListener("click", () => { waterMl += 500; updateWaterUI(); });
+      document.getElementById("water-reset").addEventListener("click", () => { waterMl = 0; updateWaterUI(); });
+
+      function updateStats() {
+        const done = workouts.filter(w => w.done).length;
+        const pct = workouts.length ? Math.round((done / workouts.length) * 100) : 0;
+        const days = Math.floor((Date.now() - streakStart) / 86400000);
+        if (days > bestDays) { bestDays = days; localStorage.setItem("r7p_best", String(bestDays)); }
+        document.getElementById("ov-workout").textContent = `${done}/${workouts.length}`;
+        document.getElementById("ov-workout-bar").style.width = pct + "%";
+        document.getElementById("ov-focus").textContent = focusDone;
+        document.getElementById("ov-habit").textContent = `Target: ${habit}`;
+        document.getElementById("habit-display").textContent = habit;
+        document.getElementById("best-streak").textContent = `${bestDays}d`;
+        document.getElementById("urges-display").textContent = urges;
+        document.getElementById("slip-pill").textContent = `Late Checks: ${lateChecks}`;
+      }
+
+      function tickStreak() {
+        const s = Math.max(0, Math.floor((Date.now() - streakStart) / 1000));
+        const d = Math.floor(s / 86400);
+        const h = Math.floor((s % 86400) / 3600);
+        const m = Math.floor((s % 3600) / 60);
+        const sec = s % 60;
+        document.getElementById("clean-exact").textContent = `${d}d ${h}h ${m}m ${sec}s`;
+        document.getElementById("ov-streak").textContent = `${d}d ${h}h`;
+        document.getElementById("streak-pill").textContent = `Streak: ${d}d`;
+        updateStats();
+      }
+      tickStreak();
+      setInterval(tickStreak, 1000);
+
+      document.getElementById("save-habit-btn").addEventListener("click", () => {
+        const v = document.getElementById("habit-input").value.trim();
+        if (!v) return;
+        habit = v;
+        localStorage.setItem("r7p_habit", habit);
+        document.getElementById("habit-input").value = "";
+        updateStats();
+      });
+
+      document.getElementById("log-slip-btn").addEventListener("click", () => {
+        lateChecks++;
+        localStorage.setItem("r7p_slips", String(lateChecks));
+        updateStats();
+      });
+
+      document.getElementById("reset-streak-btn").addEventListener("click", () => {
+        if (!confirm("Reset current streak?")) return;
+        streakStart = Date.now();
+        localStorage.setItem("r7p_start", String(streakStart));
+        tickStreak();
+      });
+
+      function renderCheckins() {
+        const list = document.getElementById("checkin-list");
+        list.innerHTML = "";
+        if (!checkins.length) {
+          list.innerHTML = '<p style="color:var(--muted);">No notes recorded.</p>';
+          return;
+        }
+        checkins.forEach(c => {
+          const div = document.createElement("div");
+          div.className = "list-item";
+          div.innerHTML = `<span><strong>${c.date}</strong> — ${c.note}</span>`;
+          list.appendChild(div);
+        });
+      }
+      renderCheckins();
+
+      document.getElementById("checkin-btn").addEventListener("click", () => {
+        const inp = document.getElementById("checkin-input");
+        const note = inp.value.trim();
+        if (!note) return;
+        checkins.unshift({ date: new Date().toLocaleDateString(), note });
+        localStorage.setItem("r7p_checkins", JSON.stringify(checkins));
+        inp.value = "";
+        renderCheckins();
+      });
+
+      const urgeModal = document.getElementById("urge-modal");
+      let urgeInterval = null, urgeLeft = 180;
+      const phases = ["Inhale (4s)", "Hold (4s)", "Exhale (4s)"];
+
+      function openUrge() {
+        urgeModal.classList.add("open");
+        clearInterval(urgeInterval);
+        urgeLeft = 180;
+        let t = 0;
+        const draw = () => {
+          document.getElementById("urge-countdown").textContent =
+            `${String(Math.floor(urgeLeft / 60)).padStart(2, "0")}:${String(urgeLeft % 60).padStart(2, "0")}`;
+          document.getElementById("breath-phase").textContent = phases[Math.floor(t / 4) % 3];
+        };
+        draw();
+        urgeInterval = setInterval(() => {
+          t++;
+          if (urgeLeft > 0) { urgeLeft--; draw(); }
+          else { clearInterval(urgeInterval); beep(880, 0.4); }
+        }, 1000);
+      }
+
+      document.getElementById("open-urge-btn").addEventListener("click", openUrge);
+      document.getElementById("quick-urge-btn").addEventListener("click", openUrge);
+      document.getElementById("urge-close-btn").addEventListener("click", () => { clearInterval(urgeInterval); urgeModal.classList.remove("open"); });
+      document.getElementById("urge-win-btn").addEventListener("click", () => {
+        urges++;
+        localStorage.setItem("r7p_urges", String(urges));
+        clearInterval(urgeInterval);
+        urgeModal.classList.remove("open");
+        updateStats();
+      });
+
+      document.querySelectorAll("#split-chips .chip").forEach(chip => {
+        chip.addEventListener("click", () => {
+          const key = chip.dataset.split;
+          if (!splits[key]) return;
+          document.querySelectorAll("#split-chips .chip").forEach(c => c.classList.remove("active"));
+          chip.classList.add("active");
+          workouts = splits[key].map(x => ({ ...x }));
+          renderWorkouts();
+        });
+      });
+
+      document.querySelectorAll("#prep-chips .chip").forEach(chip => {
+        const key = chip.dataset.prep;
+        if (prep[key]) chip.classList.add("active");
+        chip.addEventListener("click", () => {
+          prep[key] = !prep[key];
+          chip.classList.toggle("active", !!prep[key]);
+          localStorage.setItem("r7p_prep", JSON.stringify(prep));
+        });
+      });
+
+      const restRing = document.getElementById("rest-ring");
+      const restC = 2 * Math.PI * 76;
+      let restTotal = 60, restLeft = 60, restInterval = null;
+
+      function drawRest() {
+        document.getElementById("rest-time").textContent =
+          `${String(Math.floor(restLeft / 60)).padStart(2, "0")}:${String(restLeft % 60).padStart(2, "0")}`;
+        restRing.style.strokeDashoffset = restC * (1 - restLeft / restTotal);
+      }
+      drawRest();
+
+      document.querySelectorAll("[data-rest]").forEach(btn => {
+        btn.addEventListener("click", () => {
+          clearInterval(restInterval);
+          restTotal = Number(btn.dataset.rest);
+          restLeft = restTotal;
+          drawRest();
+          restInterval = setInterval(() => {
+            if (restLeft > 0) { restLeft--; drawRest(); }
+            else { clearInterval(restInterval); beep(740, 0.45); }
+          }, 1000);
+        });
+      });
+      document.getElementById("rest-stop-btn").addEventListener("click", () => clearInterval(restInterval));
+
+      function renderWorkouts() {
+        localStorage.setItem("r7p_workouts", JSON.stringify(workouts));
+        const list = document.getElementById("workout-list");
+        list.innerHTML = "";
+        workouts.forEach((w, i) => {
+          const div = document.createElement("div");
+          div.className = "list-item" + (w.done ? " done" : "");
+          div.innerHTML = `<span>${w.text}</span><div style="display:flex;gap:8px;"></div>`;
+          const box = div.lastChild;
+          const tog = document.createElement("button");
+          tog.className = "btn " + (w.done ? "btn-ghost" : "btn-green");
+          tog.textContent = w.done ? "Undo" : "Done";
+          tog.addEventListener("click", () => { w.done = !w.done; renderWorkouts(); });
+          const del = document.createElement("button");
+          del.className = "btn btn-red";
+          del.textContent = "Remove";
+          del.addEventListener("click", () => { workouts.splice(i, 1); renderWorkouts(); });
+          box.append(tog, del);
+          list.appendChild(div);
+        });
+        updateStats();
+      }
+      renderWorkouts();
+
+      document.getElementById("add-workout-btn").addEventListener("click", () => {
+        const inp = document.getElementById("workout-input");
+        const t = inp.value.trim();
+        if (!t) return;
+        workouts.push({ text: t, done: false });
+        inp.value = "";
+        renderWorkouts();
+      });
+      document.getElementById("reset-workout-btn").addEventListener("click", () => { workouts.forEach(w => w.done = false); renderWorkouts(); });
+
+      const focusRing = document.getElementById("focus-ring");
+      const focusC = 2 * Math.PI * 92;
+      let focusTotal = 25 * 60, focusLeft = 25 * 60, focusInterval = null;
+      let ambCtx = null, ambOsc = null;
+
+      function drawFocus() {
+        document.getElementById("focus-time").textContent =
+          `${String(Math.floor(focusLeft / 60)).padStart(2, "0")}:${String(focusLeft % 60).padStart(2, "0")}`;
+        focusRing.style.strokeDashoffset = focusC * (1 - focusLeft / focusTotal);
+      }
+      drawFocus();
+
+      document.querySelectorAll("[data-focus]").forEach(btn => {
+        btn.addEventListener("click", () => {
+          clearInterval(focusInterval); focusInterval = null;
+          const m = Number(btn.dataset.focus);
+          focusTotal = m * 60; focusLeft = focusTotal;
+          document.getElementById("focus-label").textContent = `${m} Min Session`;
+          drawFocus();
+        });
+      });
+
+      document.getElementById("focus-start-btn").addEventListener("click", () => {
+        if (focusInterval) return;
+        focusInterval = setInterval(() => {
+          if (focusLeft > 0) { focusLeft--; drawFocus(); }
+          else {
+            clearInterval(focusInterval); focusInterval = null;
+            focusDone++;
+            localStorage.setItem("r7p_focus", String(focusDone));
+            focusLeft = focusTotal;
+            drawFocus();
+            updateStats();
+            beep(880, 0.5);
+          }
+        }, 1000);
+      });
+      document.getElementById("focus-pause-btn").addEventListener("click", () => { clearInterval(focusInterval); focusInterval = null; });
+      document.getElementById("focus-reset-btn").addEventListener("click", () => { clearInterval(focusInterval); focusInterval = null; focusLeft = focusTotal; drawFocus(); });
+
+      function toggleHum() {
+        const btn = document.getElementById("ambient-btn");
+        if (!ambOsc) {
+          try {
+            ambCtx = new (window.AudioContext || window.webkitAudioContext)();
+            ambOsc = ambCtx.createOscillator();
+            const g = ambCtx.createGain();
+            ambOsc.type = "sine";
+            ambOsc.frequency.value = 136.1;
+            g.gain.value = 0.04;
+            ambOsc.connect(g); g.connect(ambCtx.destination);
+            ambOsc.start();
+            btn.textContent = "Ambient: ON (M)";
+          } catch (_) { }
+        } else {
+          ambOsc.stop(); ambCtx.close(); ambOsc = null; ambCtx = null;
+          btn.textContent = "Ambient: OFF (M)";
+        }
+      }
+      document.getElementById("ambient-btn").addEventListener("click", toggleHum);
+
+      const MIN_DURATION_SEC = 60;
+      const player = document.getElementById("audio-player");
+      const plEl = document.getElementById("playlist-list");
+      const folderMeta = document.getElementById("folder-meta");
+      const searchInput = document.getElementById("song-search");
+      const folderInput = document.getElementById("folder-input");
+      const audioInput = document.getElementById("audio-input");
+      const dropZone = document.getElementById("song-drop-zone");
+      const soundModeSelect = document.getElementById("sound-mode-select");
+
+      let tracks = [];
+      let idx = -1;
+      let shuffle = false;
+
+      let eqCtx = null, bassFilter = null, midFilter = null, trebleFilter = null, masterGain = null, eqConnected = false;
+      const soundPresets = {
+        standard: { bass: 0, mid: 0, treble: 0, gain: 1.0 },
+        best: { bass: 5, mid: 2, treble: 4, gain: 0.96 },
+        bass: { bass: 10, mid: 0, treble: 2, gain: 0.85 },
+        gym: { bass: 8, mid: 3, treble: 6, gain: 0.88 }
+      };
+
+      function ensureAudioEQ() {
+        if (eqConnected || !player) return;
+        try {
+          const AudioCtx = window.AudioContext || window.webkitAudioContext;
+          if (!AudioCtx) return;
+          eqCtx = eqCtx || new AudioCtx();
+          if (eqCtx.state === "suspended") eqCtx.resume().catch(() => { });
+
+          const src = eqCtx.createMediaElementSource(player);
+          bassFilter = eqCtx.createBiquadFilter();
+          bassFilter.type = "lowshelf";
+          bassFilter.frequency.value = 110;
+
+          midFilter = eqCtx.createBiquadFilter();
+          midFilter.type = "peaking";
+          midFilter.frequency.value = 1100;
+          midFilter.Q.value = 1.1;
+
+          trebleFilter = eqCtx.createBiquadFilter();
+          trebleFilter.type = "highshelf";
+          trebleFilter.frequency.value = 3600;
+
+          masterGain = eqCtx.createGain();
+
+          src.connect(bassFilter);
+          bassFilter.connect(midFilter);
+          midFilter.connect(trebleFilter);
+          trebleFilter.connect(masterGain);
+          masterGain.connect(eqCtx.destination);
+
+          eqConnected = true;
+          applySoundMode();
+        } catch (_) { }
+      }
+
+      function applySoundMode() {
+        const mode = (soundModeSelect && soundModeSelect.value) || "best";
+        const p = soundPresets[mode] || soundPresets.best;
+        if (eqConnected && bassFilter && midFilter && trebleFilter && masterGain) {
+          bassFilter.gain.value = p.bass;
+          midFilter.gain.value = p.mid;
+          trebleFilter.gain.value = p.treble;
+          masterGain.gain.value = p.gain;
+        }
+      }
+
+      if (soundModeSelect) {
+        soundModeSelect.addEventListener("change", () => {
+          ensureAudioEQ();
+          applySoundMode();
+        });
+      }
+
+      const savedFolder = localStorage.getItem("r7p_last_folder");
+      if (savedFolder) {
+        folderMeta.textContent = `Last folder: ${savedFolder} (re-select once after reload)`;
+      }
+
+      function isAudioFile(file) {
+        if (!file || !file.name) return false;
+        if (file.type && file.type.startsWith("audio/")) return true;
+        return /\.(mp3|m4a|aac|wav|ogg|flac|opus|webm|wma|amr|3gp)$/i.test(file.name);
+      }
+
+      function setStatus(msg, isError = false) {
+        folderMeta.textContent = msg;
+        folderMeta.style.color = isError ? "#ef4444" : "var(--muted)";
+      }
+
+      function probeDuration(url) {
+        return new Promise(resolve => {
+          const probe = new Audio();
+          probe.preload = "metadata";
+          const done = dur => {
+            probe.removeAttribute("src");
+            probe.load();
+            resolve(Number.isFinite(dur) ? dur : 0);
+          };
+          probe.addEventListener("loadedmetadata", () => done(probe.duration), { once: true });
+          probe.addEventListener("error", () => done(0), { once: true });
+          setTimeout(() => done(0), 2500);
+          probe.src = url;
+        });
+      }
+
+      function formatDuration(sec) {
+        if (!sec || !Number.isFinite(sec)) return "";
+        const m = Math.floor(sec / 60);
+        const s = Math.floor(sec % 60);
+        return ` (${m}:${String(s).padStart(2, "0")})`;
+      }
+
+      function renderTracks() {
+        const query = (searchInput ? searchInput.value : "").trim().toLowerCase();
+        plEl.innerHTML = "";
+
+        const filtered = tracks
+          .map((t, realIdx) => ({ ...t, realIdx }))
+          .filter(t => !query || t.label.toLowerCase().includes(query));
+
+        if (!filtered.length) {
+          plEl.innerHTML = '<p style="color:var(--muted);">No matching tracks (60s+ only).</p>';
+          return;
+        }
+
+        filtered.forEach((t, i) => {
+          const d = document.createElement("div");
+          d.className = "list-item" + (t.realIdx === idx ? " playing" : "");
+          d.style.cursor = "pointer";
+          d.textContent = `${i + 1}. ${t.label}${formatDuration(t.duration)}`;
+          d.addEventListener("click", () => loadTrack(t.realIdx));
+          plEl.appendChild(d);
+        });
+      }
+
+      function loadTrack(i) {
+        if (!tracks.length) return;
+        idx = (i + tracks.length) % tracks.length;
+        player.src = tracks[idx].url;
+        player.play().catch(() => {
+          setStatus("Tap Play on the audio bar to start playback.", false);
+        });
+        document.getElementById("now-playing").textContent = "Playing: " + tracks[idx].label;
+        renderTracks();
+      }
+
+      async function ingestFiles(fileList, replaceExisting = false) {
+        const rawFiles = Array.from(fileList || []);
+        if (!rawFiles.length) {
+          setStatus("No files received. Use drag-and-drop or local storage.", true);
+          return;
+        }
+
+        const audioFiles = rawFiles.filter(isAudioFile);
+        if (!audioFiles.length) {
+          setStatus(`Received ${rawFiles.length} files; 0 supported audio tracks.`, true);
+          return;
+        }
+
+        audioFiles.sort((a, b) =>
+          (a.webkitRelativePath || a.name).localeCompare(b.webkitRelativePath || b.name)
+        );
+
+        if (replaceExisting) {
+          tracks.forEach(t => { try { URL.revokeObjectURL(t.url); } catch (_) { } });
+          tracks = [];
+          idx = -1;
+        }
+
+        const firstRel = audioFiles[0].webkitRelativePath || "";
+        const rootFolder = firstRel.includes("/") ? firstRel.split("/")[0] : "Selected Audio";
+        localStorage.setItem("r7p_last_folder", rootFolder);
+
+        let shortSkipped = 0;
+        for (const file of audioFiles) {
+          const url = URL.createObjectURL(file);
+          const dur = await probeDuration(url);
+          if (dur > 0 && dur < MIN_DURATION_SEC) {
+            shortSkipped++;
+            try { URL.revokeObjectURL(url); } catch (_) { }
+            continue;
+          }
+          tracks.push({
+            label: file.webkitRelativePath || file.name,
+            duration: dur,
+            url
+          });
+        }
+
+        setStatus(
+          `Folder: ${rootFolder} | Loaded: ${tracks.length} | Excluded (<60s): ${shortSkipped}`,
+          tracks.length === 0
+        );
+
+        if (idx === -1 && tracks.length) loadTrack(0);
+        else renderTracks();
+      }
+
+      async function collectDroppedFiles(dataTransfer) {
+        const items = Array.from(dataTransfer.items || []);
+        const files = [];
+
+        async function traverseEntry(entry, prefix = "") {
+          if (!entry) return;
+          if (entry.isFile) {
+            await new Promise(resolve => {
+              entry.file(file => {
+                try {
+                  Object.defineProperty(file, "webkitRelativePath", {
+                    value: prefix + file.name,
+                    configurable: true
+                  });
+                } catch (_) { }
+                files.push(file);
+                resolve();
+              }, () => resolve());
+            });
+          } else if (entry.isDirectory) {
+            const reader = entry.createReader();
+            const entries = [];
+            async function readBatch() {
+              const batch = await new Promise(res => reader.readEntries(res, () => res([])));
+              if (!batch.length) return;
+              entries.push(...batch);
+              await readBatch();
+            }
+            await readBatch();
+            for (const child of entries) {
+              await traverseEntry(child, prefix + entry.name + "/");
+            }
+          }
+        }
+
+        const entries = items.map(it => it.webkitGetAsEntry && it.webkitGetAsEntry()).filter(Boolean);
+        if (entries.length) {
+          for (const ent of entries) await traverseEntry(ent);
+          return files;
+        }
+        return Array.from(dataTransfer.files || []);
+      }
+
+      document.getElementById("pick-folder-btn").addEventListener("click", () => {
+        try { folderInput.click(); } catch (_) { setStatus("Folder picker unavailable; use Add Audio.", true); }
+      });
+      document.getElementById("pick-files-btn").addEventListener("click", () => {
+        try { audioInput.click(); } catch (_) { setStatus("File picker unavailable.", true); }
+      });
+
+      folderInput.addEventListener("change", e => {
+        ingestFiles(e.target.files, true);
+        e.target.value = "";
+      });
+      audioInput.addEventListener("change", e => {
+        ingestFiles(e.target.files, false);
+        e.target.value = "";
+      });
+
+      dropZone.addEventListener("dragover", e => { e.preventDefault(); dropZone.classList.add("drag"); });
+      dropZone.addEventListener("dragleave", () => dropZone.classList.remove("drag"));
+      dropZone.addEventListener("drop", async e => {
+        e.preventDefault();
+        dropZone.classList.remove("drag");
+        const dropped = await collectDroppedFiles(e.dataTransfer);
+        ingestFiles(dropped, true);
+      });
+
+      document.getElementById("clear-playlist-btn").addEventListener("click", () => {
+        tracks.forEach(t => { try { URL.revokeObjectURL(t.url); } catch (_) { } });
+        tracks = [];
+        idx = -1;
+        player.removeAttribute("src");
+        player.load();
+        document.getElementById("now-playing").textContent = "No track loaded";
+        setStatus("Status: Ready (0 tracks)", false);
+        renderTracks();
+      });
+
+      if (searchInput) searchInput.addEventListener("input", renderTracks);
+
+      document.getElementById("play-toggle-btn").addEventListener("click", () => {
+        if (!player.src) return;
+        player.paused ? player.play().catch(() => { }) : player.pause();
+      });
+      document.getElementById("prev-btn").addEventListener("click", () => loadTrack(idx - 1));
+      document.getElementById("next-btn").addEventListener("click", () =>
+        loadTrack(shuffle ? Math.floor(Math.random() * tracks.length) : idx + 1)
+      );
+      document.getElementById("shuffle-btn").addEventListener("click", function () {
+        shuffle = !shuffle;
+        this.textContent = `Shuffle: ${shuffle ? "ON" : "OFF"}`;
+      });
+      player.addEventListener("play", ensureAudioEQ, { once: false });
+      player.addEventListener("loadedmetadata", () => {
+        if (idx >= 0 && tracks[idx] && player.duration > 0 && player.duration < MIN_DURATION_SEC) {
+          tracks.splice(idx, 1);
+          if (!tracks.length) {
+            idx = -1;
+            player.removeAttribute("src");
+            renderTracks();
+            return;
+          }
+          loadTrack(idx % tracks.length);
+        }
+      });
+      player.addEventListener("ended", () =>
+        loadTrack(shuffle ? Math.floor(Math.random() * tracks.length) : idx + 1)
+      );
+      player.addEventListener("error", () => {
+        if (tracks.length) setStatus("Unsupported or unreadable audio format.", true);
+      });
+
+      document.addEventListener("keydown", e => {
+        if (["INPUT", "TEXTAREA", "SELECT"].includes(document.activeElement.tagName)) return;
+        const n = Number(e.key);
+        if (n >= 1 && n <= tabs.length) switchTab(tabs[n - 1]);
+        if (e.key.toLowerCase() === "u") openUrge();
+        if (e.key.toLowerCase() === "m") toggleHum();
+      });
+
+      function exportBackup() {
+        const blob = new Blob([JSON.stringify({ habit, streakStart, bestDays, urges, lateChecks, focusDone, waterMl, sleepLog, prep, workouts, checkins }, null, 2)], { type: "application/json" });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement("a");
+        a.href = url;
+        a.download = "lifeos-backup.json";
+        a.click();
+        URL.revokeObjectURL(url);
+      }
+      document.getElementById("export-btn").addEventListener("click", exportBackup);
+      document.getElementById("sleep-export-btn").addEventListener("click", exportBackup);
+
+      const importInput = document.getElementById("import-input");
+      document.getElementById("import-json-btn").addEventListener("click", () => importInput.click());
+
+      importInput.addEventListener("change", e => {
+        const file = e.target.files && e.target.files[0];
+        if (!file) return;
+        const reader = new FileReader();
+        reader.onload = () => {
+          try {
+            const d = JSON.parse(String(reader.result));
+            if (d.habit) localStorage.setItem("r7p_habit", d.habit);
+            if (d.streakStart) localStorage.setItem("r7p_start", String(d.streakStart));
+            if (d.bestDays != null) localStorage.setItem("r7p_best", String(d.bestDays));
+            if (d.urges != null) localStorage.setItem("r7p_urges", String(d.urges));
+            if (d.lateChecks != null) localStorage.setItem("r7p_slips", String(d.lateChecks));
+            if (d.focusDone != null) localStorage.setItem("r7p_focus", String(d.focusDone));
+            if (d.waterMl != null) localStorage.setItem("r7p_water", String(d.waterMl));
+            if (d.sleepLog) localStorage.setItem("r7p_sleep", JSON.stringify(d.sleepLog));
+            if (d.prep) localStorage.setItem("r7p_prep", JSON.stringify(d.prep));
+            if (Array.isArray(d.workouts)) localStorage.setItem("r7p_workouts", JSON.stringify(d.workouts));
+            if (Array.isArray(d.checkins)) localStorage.setItem("r7p_checkins", JSON.stringify(d.checkins));
+            document.getElementById("backup-msg").textContent = "Backup restored. Reloading...";
+            setTimeout(() => location.reload(), 600);
+          } catch (_) {
+            document.getElementById("backup-msg").textContent = "Invalid JSON backup file.";
+          }
+        };
+        reader.readAsText(file);
+        e.target.value = "";
+      });
+
+      document.getElementById("reset-btn").addEventListener("click", () => {
+        if (!confirm("Delete all locally stored data?")) return;
+        Object.keys(localStorage).filter(k => k.startsWith("r7p_")).forEach(k => localStorage.removeItem(k));
+        location.reload();
+      });
+    });
+  </script>
+</body>
+
+</html>
