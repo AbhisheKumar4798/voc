@@ -11,7 +11,7 @@
   <title>LifeOS 7 Pro</title>
   <style>
     :root {
-      /* Default: Dreamy Glass (Exact Image Reference) */
+      /* Default: Dreamy Glass */
       --bg: #f5f3f7;
       --aura:
         radial-gradient(ellipse 78% 58% at 50% 62%, rgba(236, 72, 153, 0.24), transparent 62%),
@@ -43,27 +43,30 @@
       --safe-bottom: env(safe-area-inset-bottom, 0px);
     }
 
-    body[data-theme="jbl"] {
-      --bg: #09090b;
+    body[data-theme="dark"] {
+      --bg: #0c0a12;
       --aura:
-        radial-gradient(ellipse 75% 55% at 50% 65%, rgba(255, 106, 0, 0.24), transparent 64%),
-        radial-gradient(ellipse 65% 50% at 24% 25%, rgba(236, 72, 153, 0.14), transparent 60%),
-        linear-gradient(160deg, #0d0c10, #050506);
-      --sidebar-bg: rgba(12, 12, 15, 0.75);
-      --input-bg: rgba(9, 9, 12, 0.75);
-      --card: rgba(20, 21, 26, 0.68);
-      --card-2: rgba(31, 33, 40, 0.8);
-      --border: rgba(255, 153, 0, 0.24);
-      --text: #f9fafb;
-      --muted: #a1a1aa;
-      --accent: #ff6a00;
-      --accent-2: #ff9900;
-      --accent-ink: #000000;
+        radial-gradient(ellipse 78% 58% at 50% 68%, rgba(219, 39, 119, 0.24), transparent 64%),
+        radial-gradient(ellipse 66% 52% at 76% 36%, rgba(251, 146, 60, 0.18), transparent 62%),
+        radial-gradient(ellipse 62% 50% at 24% 72%, rgba(168, 85, 247, 0.20), transparent 64%),
+        linear-gradient(180deg, #110d1a 0%, #0b0812 100%);
+      --sidebar-bg: rgba(18, 14, 28, 0.72);
+      --input-bg: rgba(25, 20, 38, 0.72);
+      --card: rgba(26, 21, 40, 0.68);
+      --card-2: rgba(42, 34, 64, 0.84);
+      --border: rgba(244, 114, 182, 0.24);
+      --text: #f8f5fc;
+      --muted: #b8adc9;
+      --accent: #f472b6;
+      --accent-2: #fb923c;
+      --accent-ink: #120916;
       --track: rgba(255, 255, 255, 0.12);
       --ring-bg: rgba(255, 255, 255, 0.14);
-      --dock-bg: rgba(10, 10, 13, 0.85);
-      --shadow: 0 18px 40px rgba(0, 0, 0, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.08);
-      --grad: linear-gradient(135deg, #ff6a00, #ff9900);
+      --dock-bg: rgba(18, 14, 28, 0.84);
+      --shadow:
+        0 24px 60px rgba(0, 0, 0, 0.48),
+        inset 0 1px 0 rgba(255, 255, 255, 0.12);
+      --grad: linear-gradient(135deg, #c084fc 0%, #ec4899 52%, #fb923c 100%);
     }
 
     body[data-theme="sunset"] {
@@ -87,6 +90,29 @@
       --dock-bg: rgba(20, 12, 26, 0.84);
       --shadow: 0 20px 46px rgba(0, 0, 0, 0.42), inset 0 1px 0 rgba(255, 255, 255, 0.12);
       --grad: linear-gradient(135deg, #c084fc, #f472b6, #fb923c);
+    }
+
+    body[data-theme="jbl"] {
+      --bg: #09090b;
+      --aura:
+        radial-gradient(ellipse 75% 55% at 50% 65%, rgba(255, 106, 0, 0.24), transparent 64%),
+        radial-gradient(ellipse 65% 50% at 24% 25%, rgba(236, 72, 153, 0.14), transparent 60%),
+        linear-gradient(160deg, #0d0c10, #050506);
+      --sidebar-bg: rgba(12, 12, 15, 0.75);
+      --input-bg: rgba(9, 9, 12, 0.75);
+      --card: rgba(20, 21, 26, 0.68);
+      --card-2: rgba(31, 33, 40, 0.8);
+      --border: rgba(255, 153, 0, 0.24);
+      --text: #f9fafb;
+      --muted: #a1a1aa;
+      --accent: #ff6a00;
+      --accent-2: #ff9900;
+      --accent-ink: #000000;
+      --track: rgba(255, 255, 255, 0.12);
+      --ring-bg: rgba(255, 255, 255, 0.14);
+      --dock-bg: rgba(10, 10, 13, 0.85);
+      --shadow: 0 18px 40px rgba(0, 0, 0, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.08);
+      --grad: linear-gradient(135deg, #ff6a00, #ff9900);
     }
 
     * {
@@ -190,7 +216,7 @@
     .topbar h1 { font-size: 26px; font-weight: 900; letter-spacing: -0.35px; }
     .topbar p { color: var(--muted); font-size: 13px; margin-top: 3px; }
 
-    .pill-row { display: flex; gap: 8px; flex-wrap: wrap; }
+    .pill-row { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
 
     .pill {
       background: var(--card-2);
@@ -256,15 +282,11 @@
       filter: blur(20px);
     }
 
+    body[data-theme="dark"] .card::before { opacity: 0.45; }
     body[data-theme="jbl"] .card::before,
-    body[data-theme="sunset"] .card::before {
-      opacity: 0.24;
-    }
+    body[data-theme="sunset"] .card::before { opacity: 0.24; }
 
-    .card > * {
-      position: relative;
-      z-index: 1;
-    }
+    .card > * { position: relative; z-index: 1; }
 
     .stat-card { border-left: 4px solid var(--accent); }
     .stat-card.alt { border-left-color: var(--accent-2); }
@@ -482,6 +504,7 @@
         <div class="pill" id="streak-pill">Streak: 0d</div>
         <div class="pill alt" id="water-pill">Hydration: 0 / 2500ml</div>
         <div class="pill" id="slip-pill">Late Checks: 0</div>
+        <button type="button" class="btn btn-ghost" id="quick-dark-btn" style="padding:7px 12px;min-height:auto;font-size:12px;">Dark Mode</button>
       </div>
     </div>
 
@@ -708,6 +731,7 @@
         <div class="row-form">
           <select id="theme-select" aria-label="Appearance Theme">
             <option value="dreamy" selected>Theme: Dreamy Glass</option>
+            <option value="dark">Theme: Dreamy Dark</option>
             <option value="sunset">Theme: Velvet Dusk</option>
             <option value="jbl">Theme: JBL Dark</option>
           </select>
@@ -789,11 +813,19 @@
 
     document.addEventListener("DOMContentLoaded", () => {
       const themeSelect = document.getElementById("theme-select");
+      const quickDarkBtn = document.getElementById("quick-dark-btn");
       const themePalette = {
         dreamy: { start: "#ec4899", end: "#fb923c", meta: "#f5f3f7" },
+        dark:   { start: "#f472b6", end: "#fb923c", meta: "#0c0a12" },
         sunset: { start: "#f472b6", end: "#fb923c", meta: "#160c18" },
         jbl:    { start: "#ff6a00", end: "#ff9900", meta: "#09090b" }
       };
+
+      function syncDarkBtn(key) {
+        if (!quickDarkBtn) return;
+        const isDark = key === "dark" || key === "sunset" || key === "jbl";
+        quickDarkBtn.textContent = isDark ? "Light Glass" : "Dark Mode";
+      }
 
       function applyTheme(themeKey) {
         const key = themePalette[themeKey] ? themeKey : "dreamy";
@@ -811,10 +843,17 @@
 
         localStorage.setItem("r7p_theme", key);
         if (themeSelect) themeSelect.value = key;
+        syncDarkBtn(key);
       }
 
       applyTheme(localStorage.getItem("r7p_theme") || "dreamy");
       if (themeSelect) themeSelect.addEventListener("change", e => applyTheme(e.target.value));
+      if (quickDarkBtn) {
+        quickDarkBtn.addEventListener("click", () => {
+          const cur = localStorage.getItem("r7p_theme") || "dreamy";
+          applyTheme(cur === "dark" ? "dreamy" : "dark");
+        });
+      }
 
       function beep(freq = 740, dur = 0.28) {
         try {
